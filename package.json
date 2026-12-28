@@ -34,7 +34,7 @@
     "multilingual"
   ],
   "author": "eviscerations",
-  "license": "LicenseRef-Dual-NonCommercial-Commercial",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0"
   },
