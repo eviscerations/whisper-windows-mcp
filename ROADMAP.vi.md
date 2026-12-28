@@ -301,7 +301,7 @@ YouTube-sang-bản-phiên-âm trực tiếp qua yt-dlp trước đây được l
 
 whisper-windows-mcp được cấp phép kép.
 
-**Sử dụng phi thương mại:** MIT — miễn phí cho mục đích cá nhân, giáo dục và phi thương mại. Xem [LICENSE](LICENSE).
+**Sử dụng phi thương mại:** PolyForm Noncommercial 1.0.0 — miễn phí cho mục đích cá nhân, giáo dục và phi thương mại. Xem [LICENSE](LICENSE).
 
 **Sử dụng thương mại:** Cần có một giấy phép thương mại riêng cho bất kỳ mục đích kinh doanh, chuyên nghiệp hoặc tạo doanh thu nào. Xem [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) để biết điều khoản và thông tin liên hệ.
 

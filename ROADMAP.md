@@ -301,7 +301,7 @@ Direct YouTube-to-transcript via yt-dlp was previously planned. Dropped as a fir
 
 whisper-windows-mcp is dual-licensed.
 
-**Non-commercial use:** MIT — free for personal, educational, and non-commercial use. See [LICENSE](LICENSE).
+**Non-commercial use:** PolyForm Noncommercial 1.0.0 — free for personal, educational, and non-commercial use. See [LICENSE](LICENSE).
 
 **Commercial use:** A separate commercial license is required for any business, professional, or revenue-generating use. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) for terms and contact information.
 

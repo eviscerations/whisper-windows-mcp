@@ -301,7 +301,7 @@ La transcripción directa de YouTube a texto mediante yt-dlp estaba antes planif
 
 whisper-windows-mcp tiene licencia dual.
 
-**Uso no comercial:** MIT — gratuito para uso personal, educativo y no comercial. Ver [LICENSE](LICENSE).
+**Uso no comercial:** PolyForm Noncommercial 1.0.0 — gratuito para uso personal, educativo y no comercial. Ver [LICENSE](LICENSE).
 
 **Uso comercial:** se requiere una licencia comercial separada para cualquier uso empresarial, profesional o que genere ingresos. Ver [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) para los términos y la información de contacto.
 

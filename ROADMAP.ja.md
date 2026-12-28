@@ -301,7 +301,7 @@ yt-dlp経由のYouTubeからトランスクリプトへの直接変換は、以�
 
 whisper-windows-mcpはデュアルライセンスを採用しています。
 
-**非商用利用：** MIT — 個人・教育・非商用目的での利用は無償です。[LICENSE](LICENSE)をご参照ください。
+**非商用利用：** PolyForm Noncommercial 1.0.0 — 個人・教育・非商用目的での利用は無償です。[LICENSE](LICENSE)をご参照ください。
 
 **商用利用：** ビジネス・業務・収益を生む用途には別途商用ライセンスが必要です。条件と連絡先は[COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)をご参照ください。
 

@@ -301,7 +301,7 @@ YouTube-ke-transkrip langsung via yt-dlp sebelumnya direncanakan. Dibatalkan seb
 
 whisper-windows-mcp menggunakan lisensi ganda.
 
-**Penggunaan non-komersial:** MIT — gratis untuk penggunaan pribadi, pendidikan, dan non-komersial. Lihat [LICENSE](LICENSE).
+**Penggunaan non-komersial:** PolyForm Noncommercial 1.0.0 — gratis untuk penggunaan pribadi, pendidikan, dan non-komersial. Lihat [LICENSE](LICENSE).
 
 **Penggunaan komersial:** Diperlukan lisensi komersial terpisah untuk penggunaan bisnis, profesional, atau menghasilkan pendapatan apa pun. Lihat [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) untuk syarat dan informasi kontak.
 
