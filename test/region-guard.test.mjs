@@ -45,3 +45,13 @@ test("windowsIsRussian: every other Russian setting still blocks on its own", ()
     { TZ: "Russian Standard Time" }, { LANGS: "en-US,ru" },
   ]) assert.equal(windowsIsRussian({ ...american, ...one }), true, JSON.stringify(one));
 });
+test("windowsIsRussian: Windows in Ukraine passes with Russian installed as an extra language", () => {
+  assert.equal(windowsIsRussian({ ...ukrainian, LANGS: "uk,ru" }), false);
+  assert.equal(windowsIsRussian({ ...ukrainian, LANGS: "ru,uk,en-US" }), false);
+});
+test("windowsIsRussian: with the home location set to Ukraine, every other Russian setting still blocks", () => {
+  for (const one of [
+    { REGION: "RU" }, { CURRENCY: "RUB" }, { SYSLOC: "ru-RU" }, { UICULT: "ru-RU" }, { CULTURE: "ru-RU" },
+    { TZ: "Russian Standard Time" },
+  ]) assert.equal(windowsIsRussian({ ...ukrainian, LANGS: "uk,ru", ...one }), true, JSON.stringify(one));
+});
