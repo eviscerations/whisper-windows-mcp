@@ -112,7 +112,9 @@ export function windowsIsRussian(kv: Record<string, string>): boolean {
   if ((kv.CURRENCY || "").toUpperCase() === "RUB") return true;
   if (ru(kv.SYSLOC) || ru(kv.UICULT) || ru(kv.CULTURE)) return true;
   if (kv.TZ && RU_WIN_TIMEZONES.has(kv.TZ)) return true;
-  if ((kv.LANGS || "").split(",").some((t) => ru(t))) return true;
+  // Many people in Ukraine have Russian installed as an extra language. With the Windows
+  // home location set to Ukraine (241), the installed languages alone do not count.
+  if (kv.GEOID !== "241" && (kv.LANGS || "").split(",").some((t) => ru(t))) return true;
   return false;
 }
 
