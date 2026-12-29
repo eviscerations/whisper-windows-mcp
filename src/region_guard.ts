@@ -103,12 +103,14 @@ function probeWindows(): Record<string, string> {
   return kv;
 }
 
-function windowsIsRussian(kv: Record<string, string>): boolean {
+// Pure: only looks at the values it is given. Exported for the tests.
+// ACP is in the probe for the report only. Code page 1251 is Cyrillic, not Russian: Ukrainian,
+// Bulgarian, Serbian, Belarusian and Macedonian Windows use it too. SYSLOC covers Russian.
+export function windowsIsRussian(kv: Record<string, string>): boolean {
   if (kv.GEOID === "203") return true;                         // Windows Home-location = Russia
   if ((kv.REGION || "").toUpperCase() === "RU") return true;
   if ((kv.CURRENCY || "").toUpperCase() === "RUB") return true;
   if (ru(kv.SYSLOC) || ru(kv.UICULT) || ru(kv.CULTURE)) return true;
-  if ((kv.ACP || "") === "1251") return true;                  // Cyrillic ANSI code page
   if (kv.TZ && RU_WIN_TIMEZONES.has(kv.TZ)) return true;
   if ((kv.LANGS || "").split(",").some((t) => ru(t))) return true;
   return false;
