@@ -434,7 +434,7 @@ Lista de verificação rápida:
 
 ## Licença
 
-**Uso não comercial:** MIT — gratuito para uso pessoal, educacional e não comercial. Veja [LICENSE](LICENSE).
+**Uso não comercial:** PolyForm Noncommercial 1.0.0 — gratuito para uso pessoal, educacional e não comercial. Veja [LICENSE](LICENSE).
 
 **Uso comercial:** É necessário um contrato de licença comercial separado para qualquer uso empresarial, profissional ou que gere receita. Veja [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) para os termos e informações de contato.
 

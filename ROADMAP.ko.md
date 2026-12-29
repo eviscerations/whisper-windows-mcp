@@ -301,7 +301,7 @@ yt-dlp를 통한 YouTube에서 전사본으로의 직접 변환은 이전에 계
 
 whisper-windows-mcp는 이중 라이선스를 적용합니다.
 
-**비상업적 사용:** MIT — 개인, 교육, 비상업적 목적의 사용은 무료입니다. [LICENSE](LICENSE)를 참조하세요.
+**비상업적 사용:** PolyForm Noncommercial 1.0.0 — 개인, 교육, 비상업적 목적의 사용은 무료입니다. [LICENSE](LICENSE)를 참조하세요.
 
 **상업적 사용:** 비즈니스, 전문적 또는 수익 창출 목적의 사용에는 별도의 상업용 라이선스가 필요합니다. 조건 및 연락처 정보는 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)를 참조하세요.
 

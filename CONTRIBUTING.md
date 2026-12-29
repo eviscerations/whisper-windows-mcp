@@ -86,4 +86,4 @@ Open an issue with:
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the MIT license.
+By contributing, you agree that your contributions will be licensed under the PolyForm Noncommercial License 1.0.0. See [LICENSE](LICENSE).

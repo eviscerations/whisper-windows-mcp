@@ -445,7 +445,7 @@ Listă de verificare rapidă:
 
 ## Licență
 
-**Utilizare non-comercială:** MIT — gratuit pentru uz personal, educațional și non-comercial. Vezi [LICENSE](LICENSE).
+**Utilizare non-comercială:** PolyForm Noncommercial 1.0.0 — gratuit pentru uz personal, educațional și non-comercial. Vezi [LICENSE](LICENSE).
 
 **Utilizare comercială:** Este necesar un acord de licență comercială separat pentru orice utilizare în afaceri, profesională sau generatoare de venituri. Vezi [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) pentru termeni și informații de contact.
 

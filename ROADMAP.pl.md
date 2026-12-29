@@ -301,7 +301,7 @@ Bezpośrednia transkrypcja YouTube do tekstu przez yt-dlp była wcześniej plano
 
 whisper-windows-mcp jest licencjonowany podwójnie.
 
-**Użytek niekomercyjny:** MIT — bezpłatny do użytku osobistego, edukacyjnego i niekomercyjnego. Zobacz [LICENSE](LICENSE).
+**Użytek niekomercyjny:** PolyForm Noncommercial 1.0.0 — bezpłatny do użytku osobistego, edukacyjnego i niekomercyjnego. Zobacz [LICENSE](LICENSE).
 
 **Użytek komercyjny:** dla jakiegokolwiek użytku biznesowego, zawodowego lub generującego przychody wymagana jest osobna licencja komercyjna. Warunki i dane kontaktowe — w [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 

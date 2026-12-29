@@ -301,7 +301,7 @@ A transcrição direta de YouTube para transcrição via yt-dlp estava anteriorm
 
 O whisper-windows-mcp usa licença dupla.
 
-**Uso não comercial:** MIT — gratuito para uso pessoal, educacional e não comercial. Veja [LICENSE](LICENSE).
+**Uso não comercial:** PolyForm Noncommercial 1.0.0 — gratuito para uso pessoal, educacional e não comercial. Veja [LICENSE](LICENSE).
 
 **Uso comercial:** É necessário um contrato de licença comercial separado para qualquer uso empresarial, profissional ou que gere receita. Veja [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) para termos e informações de contato.
 

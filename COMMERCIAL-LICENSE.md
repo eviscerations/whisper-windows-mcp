@@ -15,7 +15,7 @@ professional, or revenue-generating context, including:
   in the course of trade or commerce
 
 Personal use, educational use, and non-commercial open-source projects are covered
-by the MIT license. See LICENSE for terms.
+by the PolyForm Noncommercial License 1.0.0. See LICENSE for terms.
 
 ## What the commercial license includes
 

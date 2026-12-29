@@ -301,7 +301,7 @@ YouTube-la-transcriere direct prin yt-dlp era anterior planificat. Abandonat ca 
 
 whisper-windows-mcp folosește licențiere duală.
 
-**Utilizare non-comercială:** MIT — gratuit pentru uz personal, educațional și non-comercial. Vezi [LICENSE](LICENSE).
+**Utilizare non-comercială:** PolyForm Noncommercial 1.0.0 — gratuit pentru uz personal, educațional și non-comercial. Vezi [LICENSE](LICENSE).
 
 **Utilizare comercială:** Este necesară o licență comercială separată pentru orice utilizare în afaceri, profesională sau generatoare de venituri. Vezi [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) pentru termeni și informații de contact.
 
