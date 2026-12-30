@@ -4,6 +4,10 @@
 
 [![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
 
+[Trang web](https://shashin.studio/whisper-mcp/) · [Công cụ có sẵn](#công-cụ-có-sẵn)
+
+[English](README.md) · [Español](README.es.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Română](README.ro.md) · [Українська](README.uk.md) · **Tiếng Việt**
+
 Máy chủ MCP (Model Context Protocol) dành riêng cho Windows. Sử dụng [whisper.cpp](https://github.com/ggml-org/whisper.cpp) để phiên âm tệp âm thanh và video cục bộ trong Claude Desktop — hỗ trợ tăng tốc GPU, đa ngôn ngữ và xử lý hàng loạt. Toàn bộ quá trình phiên âm chạy cục bộ — không có tệp âm thanh, video hay đường dẫn tệp nào được gửi ra ngoài.
 
 > **Tại sao có gói này?**
@@ -161,7 +165,9 @@ Sau đó:
 
 ## Công cụ có sẵn
 
-### `transcribe_audio`
+<details markdown="1">
+<summary><b><code>transcribe_audio</code></b></summary>
+
 Phiên âm một tệp. Hỗ trợ chế độ chặn (mặc định) hoặc nền cho tệp dài.
 
 | Tham số | Mô tả |
@@ -188,9 +194,11 @@ Phiên âm một tệp. Hỗ trợ chế độ chặn (mặc định) hoặc n�
 | `offset_t` | Độ lệch bắt đầu tính bằng mili giây. |
 | `duration` | Thời gian xử lý tính bằng mili giây kể từ độ lệch. |
 
----
+</details>
 
-### `check_progress`
+<details markdown="1">
+<summary><b><code>check_progress</code></b></summary>
+
 Theo dõi tác vụ phiên âm nền được bắt đầu bằng `transcribe_audio` (background=true).
 
 Trả về thời gian đã trôi qua, dấu thời gian được xử lý gần nhất và bản phiên âm đầy đủ khi hoàn thành.
@@ -200,9 +208,11 @@ Trả về thời gian đã trôi qua, dấu thời gian được xử lý gần
 | `job_id` | ID tác vụ được trả về bởi `transcribe_audio` |
 | `privacy_mode` | Ghi đè chế độ quyền riêng tư cho lệnh gọi này. |
 
----
+</details>
 
-### `start_batch`
+<details markdown="1">
+<summary><b><code>start_batch</code></b></summary>
+
 Tự động phiên âm tuần tự tất cả tệp chưa được phiên âm trong một thư mục. Sắp xếp theo thứ tự thời gian (ngắn nhất trước), xử lý từng tệp một như tác vụ nền và xác nhận từng đầu ra.
 
 | Tham số | Mô tả |
@@ -213,18 +223,22 @@ Tự động phiên âm tuần tự tất cả tệp chưa được phiên âm t
 | `privacy_mode` | Ghi đè chế độ quyền riêng tư cho đợt này. |
 | `threads` | Ghi đè số luồng CPU |
 
----
+</details>
 
-### `check_batch_progress`
+<details markdown="1">
+<summary><b><code>check_batch_progress</code></b></summary>
+
 Theo dõi đợt đang chạy. Tự động tiến sang tệp tiếp theo khi tệp hiện tại hoàn thành. Trả về tiến trình tổng thể, tệp hiện tại có dấu thời gian, ETA và các tệp thất bại.
 
 | Tham số | Mô tả |
 |---|---|
 | `batch_id` | ID đợt được trả về bởi `start_batch` |
 
----
+</details>
 
-### `transcribe_batch` (tương tác)
+<details markdown="1">
+<summary><b><code>transcribe_batch</code></b> (tương tác)</summary>
+
 Xử lý từng tệp một với xem trước và xác nhận trước mỗi tệp. Hữu ích khi bạn muốn xem xét trong quá trình thực hiện.
 
 | Tham số | Mô tả |
@@ -234,9 +248,11 @@ Xử lý từng tệp một với xem trước và xác nhận trước mỗi t�
 | `language` | Mã ngôn ngữ. Mặc định: `en` |
 | `recursive` | Bao gồm các thư mục con |
 
----
+</details>
 
-### `generate_subtitles`
+<details markdown="1">
+<summary><b><code>generate_subtitles</code></b></summary>
+
 Tạo tệp phụ đề. Hỗ trợ tự động phát hiện ngôn ngữ và đầu ra dịch sang tiếng Anh.
 
 | Tham số | Mô tả |
@@ -254,9 +270,11 @@ Khi cả hai được yêu cầu, hai tệp được lưu bên cạnh nguồn:
 
 > Bản dịch tích hợp của Whisper chỉ dịch **sang tiếng Anh**. Để dịch sang ngôn ngữ khác, hãy xử lý nội dung tệp `.srt` riêng biệt.
 
----
+</details>
 
-### `analyze_media`
+<details markdown="1">
+<summary><b><code>analyze_media</code></b></summary>
+
 Phân tích tệp trước khi phiên âm. Trả về thời lượng, kích thước, codec và thời gian phiên âm ước tính trên CPU và GPU. Với thư mục, hiển thị tất cả tệp trong bảng có thể sắp xếp kèm trạng thái phiên âm.
 
 | Tham số | Mô tả |
@@ -264,42 +282,54 @@ Phân tích tệp trước khi phiên âm. Trả về thời lượng, kích th�
 | `path` | Đường dẫn đến tệp đơn hoặc thư mục (bắt buộc) |
 | `sort_by` | Với thư mục: `duration` (mặc định), `name`, hoặc `size` |
 
----
+</details>
 
-### `check_config`
+<details markdown="1">
+<summary><b><code>check_config</code></b></summary>
+
 Xác nhận whisper-cli.exe, tệp mô hình và FFmpeg đều có thể truy cập. Chạy lệnh này trước nếu có bất kỳ sự cố nào.
 
----
+</details>
 
-### `list_models`
+<details markdown="1">
+<summary><b><code>list_models</code></b></summary>
+
 Liệt kê tất cả tệp mô hình Whisper đã cài đặt trong thư mục mô hình của bạn. Hiển thị tên tệp, kích thước, có đang hoạt động không, trạng thái lượng tử hóa và trường hợp sử dụng được khuyến nghị. Không gọi mạng — chỉ đọc hệ thống tệp cục bộ.
 
----
+</details>
 
-### `download_model`
+<details markdown="1">
+<summary><b><code>download_model</code></b></summary>
+
 Tải xuống tệp mô hình Whisper trực tiếp từ Hugging Face vào thư mục mô hình của bạn. Chỉ tải xuống từ các namespace Hugging Face đáng tin cậy. Sau khi tải xuống, sử dụng `switch_model` để kích hoạt.
 
 | Tham số | Mô tả |
 |---|---|
 | `model_name` | Tên mô hình cần tải xuống, ví dụ: `large-v3-turbo`, `large-v3-turbo-q5_0`, `medium.en-q5_0` |
 
----
+</details>
 
-### `switch_model`
+<details markdown="1">
+<summary><b><code>switch_model</code></b></summary>
+
 Chuyển mô hình Whisper đang hoạt động cho phiên hiện tại mà không cần khởi động lại Claude Desktop. Thay đổi chỉ có hiệu lực trong phiên — không lưu sau khi khởi động lại. Để thay đổi vĩnh viễn, cập nhật `WHISPER_MODEL` trong cấu hình của bạn.
 
 | Tham số | Mô tả |
 |---|---|
 | `model_name` | Tên tệp mô hình (ví dụ: `ggml-large-v3-turbo.bin`) hoặc đường dẫn đầy đủ. Phải là tệp `.bin` trong thư mục mô hình đã cấu hình. |
 
----
+</details>
 
-### `check_system`
+<details markdown="1">
+<summary><b><code>check_system</code></b></summary>
+
 Phát hiện phần cứng GPU và xác nhận tăng tốc Vulkan có sẵn. Báo cáo tên GPU, VRAM, có `ggml-vulkan.dll` không và đề xuất kích thước mô hình tốt nhất cho phần cứng của bạn.
 
----
+</details>
 
-### `whisper_server`
+<details markdown="1">
+<summary><b><code>whisper_server</code></b></summary>
+
 Khởi động, dừng hoặc kiểm tra **máy chủ mô hình bền vững** (`whisper-server` của whisper.cpp). Khi đang chạy, mô hình đang hoạt động vẫn nằm trong VRAM và mỗi lệnh gọi `transcribe_audio` / `transcribe_batch` được phục vụ qua localhost với **không tải lại mô hình theo từng tệp** — một mức tăng tốc lớn khi phiên âm nhiều tệp ngắn, nơi chi phí tải mô hình một lần thường chiếm ưu thế.
 
 | Tham số | Mô tả |
@@ -311,6 +341,8 @@ Khởi động, dừng hoặc kiểm tra **máy chủ mô hình bền vững** (
 - Chỉ ràng buộc vào `127.0.0.1` — không bao giờ để lộ ra mạng.
 - Khi máy chủ đang hoạt động, các thao tác cần CLI một lần — tác vụ nền, `start_batch`, `generate_subtitles`, đầu ra `lrc`/`csv`, và các tùy chọn nâng cao theo từng lệnh gọi mà HTTP API không hỗ trợ (`beam_size`, `best_of`, `word_timestamps`, `diarize`, `tinydiarize`, `vad_model`, `offset_t`, `duration`) — sẽ **bị từ chối** với thông báo "hãy dừng máy chủ trước" thay vì bị bỏ qua âm thầm, để không bao giờ có một công cụ thứ hai tranh chấp GPU.
 - Cần `whisper-server.exe` (đi kèm với `whisper-cli.exe`). Cấu hình bằng `WHISPER_SERVER_PATH` / `WHISPER_SERVER_PORT` nếu cần.
+
+</details>
 
 ---
 
@@ -379,6 +411,9 @@ Công cụ này được xây dựng để giảm thiểu các tương tác vớ
 
 ## Biến môi trường tùy chọn
 
+<details markdown="1">
+<summary><b><code>WHISPER_*</code> · <code>FFMPEG_PATH</code></b> (10)</summary>
+
 | Biến | Mô tả |
 |---|---|
 | `WHISPER_CLI_PATH` | Đường dẫn đến whisper-cli.exe (bắt buộc) |
@@ -391,6 +426,8 @@ Công cụ này được xây dựng để giảm thiểu các tương tác vớ
 | `WHISPER_SERVER_PORT` | Cổng localhost cho máy chủ mô hình bền vững (mặc định 8571). Luôn ràng buộc vào `127.0.0.1`. |
 | `WHISPER_PRIVACY_MODE` | Đặt thành `true` để tất cả phản hồi công cụ chỉ trả về siêu dữ liệu — không có văn bản phiên âm nào được trả về cho Claude. Dùng cho nội dung được quản lý hoặc bí mật. Có thể ghi đè theo từng lệnh gọi bằng tham số `privacy_mode`. Xem [PRIVACY.md](PRIVACY.md). |
 | `WHISPER_CONSENT_ACKNOWLEDGED` | Đặt thành `true` để bỏ qua công khai đồng ý phiên một lần hiển thị trước khi trả về văn bản phiên âm. Đặt khi bạn hiểu ranh giới quyền riêng tư và không cần nhắc nhở nữa. Không có hiệu lực khi chế độ quyền riêng tư đang hoạt động. |
+
+</details>
 
 ---
 

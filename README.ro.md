@@ -4,6 +4,10 @@
 
 [![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
 
+[Site web](https://shashin.studio/whisper-mcp/) · [Instrumente disponibile](#instrumente-disponibile)
+
+[English](README.md) · [Español](README.es.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · **Română** · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md)
+
 Server MCP (Model Context Protocol) nativ pentru Windows. Folosește [whisper.cpp](https://github.com/ggml-org/whisper.cpp) pentru transcrierea locală a fișierelor audio și video în Claude Desktop — cu accelerare GPU, suport multilingv și procesare în lot. Toată transcrierea se execută local — niciun fișier audio, video sau cale de fișier nu este trimis în exterior.
 
 > **De ce există acest pachet?**
@@ -161,7 +165,9 @@ Aceasta confirmă că GPU-ul tău a fost detectat și accelerarea Vulkan este ac
 
 ## Instrumente disponibile
 
-### `transcribe_audio`
+<details markdown="1">
+<summary><b><code>transcribe_audio</code></b></summary>
+
 Transcrie un singur fișier. Suportă modul de blocare (implicit) sau în fundal pentru fișiere lungi.
 
 | Parametru | Descriere |
@@ -197,9 +203,11 @@ Transcrie un singur fișier. Suportă modul de blocare (implicit) sau în fundal
 - `lrc` — format LRC versuri/karaoke salvat lângă sursă
 - `csv` — CSV cu marcaje de timp salvat lângă sursă
 
----
+</details>
 
-### `check_progress`
+<details markdown="1">
+<summary><b><code>check_progress</code></b></summary>
+
 Monitorizează o sarcină de transcriere în fundal pornită cu `transcribe_audio` (background=true).
 
 Returnează timpul scurs, ultimul marcaj de timp procesat și transcrierea completă la finalizare.
@@ -209,9 +217,11 @@ Returnează timpul scurs, ultimul marcaj de timp procesat și transcrierea compl
 | `job_id` | ID-ul sarcinii returnat de `transcribe_audio` |
 | `privacy_mode` | Suprascrie modul de confidențialitate pentru această verificare. `true` = doar metadate, indiferent de modul în care sarcina a fost pornită. |
 
----
+</details>
 
-### `start_batch`
+<details markdown="1">
+<summary><b><code>start_batch</code></b></summary>
+
 Transcrie automat și secvențial toate fișierele netranscrise dintr-un folder. Sortează după durată (cele mai scurte primele), procesează câte unul ca sarcini în fundal și validează fiecare ieșire. Lotul avansează automat după finalizarea fiecărui fișier — nu este necesară interogare.
 
 | Parametru | Descriere |
@@ -222,18 +232,22 @@ Transcrie automat și secvențial toate fișierele netranscrise dintr-un folder.
 | `output_format` | `timestamps` (implicit) sau `text` |
 | `privacy_mode` | Suprascrie modul de confidențialitate. O confirmare este necesară înainte de începerea lotului; toate fișierele sunt apoi procesate nesupravegheate. Niciun text de transcriere nu este returnat. |
 
----
+</details>
 
-### `check_batch_progress`
+<details markdown="1">
+<summary><b><code>check_batch_progress</code></b></summary>
+
 Monitorizează un lot în execuție. Avansează automat la fișierul următor când cel curent se termină. Returnează progresul general, fișierul curent cu marcaj de timp și fișierele cu erori.
 
 | Parametru | Descriere |
 |---|---|
 | `batch_id` | ID-ul lotului returnat de `start_batch` |
 
----
+</details>
 
-### `transcribe_batch` (interactiv)
+<details markdown="1">
+<summary><b><code>transcribe_batch</code></b> (interactiv)</summary>
+
 Procesează fișierele unul câte unul cu previzualizare și confirmare înaintea fiecăruia. Util când vrei să revizuiești pe parcurs.
 
 | Parametru | Descriere |
@@ -245,9 +259,11 @@ Procesează fișierele unul câte unul cu previzualizare și confirmare înainte
 | `output_format` | `timestamps` (implicit) sau `text` |
 | `privacy_mode` | Suprascrie modul de confidențialitate. Confirmare necesară înainte de fiecare fișier; sunt returnate doar metadate. |
 
----
+</details>
 
-### `generate_subtitles`
+<details markdown="1">
+<summary><b><code>generate_subtitles</code></b></summary>
+
 Generează fișiere de subtitrări. Suportă detectarea automată a limbii și ieșire cu traducere în engleză. Generează SRT (compatibilitate maximă) sau WebVTT (web și video HTML5).
 
 | Parametru | Descriere |
@@ -265,9 +281,11 @@ Când ambele sunt solicitate, două fișiere sunt salvate lângă sursă:
 
 > Traducerea încorporată Whisper traduce doar **în engleză**. Pentru alte limbi țintă, procesează conținutul fișierului .srt separat.
 
----
+</details>
 
-### `analyze_media`
+<details markdown="1">
+<summary><b><code>analyze_media</code></b></summary>
+
 Analizează fișierele înainte de transcriere. Returnează durata, dimensiunea, codecul și timpul estimat de transcriere pe CPU și GPU. Pentru foldere, afișează toate fișierele într-un tabel sortabil cu starea transcrierii.
 
 | Parametru | Descriere |
@@ -275,42 +293,54 @@ Analizează fișierele înainte de transcriere. Returnează durata, dimensiunea,
 | `path` | Calea către un singur fișier sau folder (obligatoriu) |
 | `sort_by` | Pentru foldere: `duration` (implicit), `name` sau `size` |
 
----
+</details>
 
-### `check_config`
+<details markdown="1">
+<summary><b><code>check_config</code></b></summary>
+
 Verifică dacă whisper-cli.exe, fișierul model și FFmpeg sunt toate accesibile. Rulează aceasta mai întâi dacă ceva nu funcționează.
 
----
+</details>
 
-### `list_models`
+<details markdown="1">
+<summary><b><code>list_models</code></b></summary>
+
 Listează toate fișierele model Whisper instalate în directorul tău de modele. Afișează numele fișierului, dimensiunea, dacă este activ, starea de cuantizare și cazurile de utilizare recomandate. Fără apeluri de rețea — citește doar sistemul de fișiere local.
 
----
+</details>
 
-### `download_model`
+<details markdown="1">
+<summary><b><code>download_model</code></b></summary>
+
 Descarcă un model Whisper direct de la Hugging Face în directorul tău de modele. Descarcă doar din spații de nume Hugging Face de încredere. După descărcare, folosește `switch_model` pentru activare.
 
 | Parametru | Descriere |
 |---|---|
 | `model_name` | Numele modelului de descărcat, ex.: `large-v3-turbo`, `large-v3-turbo-q5_0`, `medium.en-q5_0` |
 
----
+</details>
 
-### `switch_model`
+<details markdown="1">
+<summary><b><code>switch_model</code></b></summary>
+
 Schimbă modelul Whisper activ pentru sesiunea curentă fără a reporni Claude Desktop. Modificarea este valabilă doar pentru sesiune — nu persistă după repornire. Pentru a face permanentă, actualizează `WHISPER_MODEL` în configurația ta.
 
 | Parametru | Descriere |
 |---|---|
 | `model_name` | Numele fișierului model (ex.: `ggml-large-v3-turbo.bin`) sau calea completă. Trebuie să fie un fișier `.bin` în directorul de modele configurat. |
 
----
+</details>
 
-### `check_system`
+<details markdown="1">
+<summary><b><code>check_system</code></b></summary>
+
 Detectează hardware-ul GPU și confirmă dacă accelerarea Vulkan este disponibilă. Raportează numele GPU, VRAM, prezența `ggml-vulkan.dll` și recomandă cea mai bună dimensiune de model pentru hardware-ul tău.
 
----
+</details>
 
-### `whisper_server`
+<details markdown="1">
+<summary><b><code>whisper_server</code></b></summary>
+
 Pornește, oprește sau verifică **serverul de model persistent** (`whisper-server` din whisper.cpp). Cât timp rulează, modelul activ rămâne rezident în VRAM și fiecare apel `transcribe_audio` / `transcribe_batch` este servit prin localhost **fără reîncărcarea modelului per fișier** — o accelerare mare la transcrierea multor fișiere scurte, unde costul unic de încărcare a modelului ar domina altfel.
 
 | Parametru | Descriere |
@@ -322,6 +352,8 @@ Pornește, oprește sau verifică **serverul de model persistent** (`whisper-ser
 - Legat doar la `127.0.0.1` — niciodată expus în rețea.
 - Cât timp serverul este pornit, operațiunile care necesită CLI-ul unic — sarcini în fundal, `start_batch`, `generate_subtitles`, ieșire `lrc`/`csv` și opțiuni avansate per apel pe care API-ul HTTP nu le onorează (`beam_size`, `best_of`, `word_timestamps`, `diarize`, `tinydiarize`, `vad_model`, `offset_t`, `duration`) — sunt **respinse** cu un mesaj „oprește serverul mai întâi” în loc să fie ignorate în tăcere, astfel încât niciun al doilea motor să nu concureze vreodată pentru GPU.
 - Necesită `whisper-server.exe` (livrat alături de `whisper-cli.exe`). Configurează cu `WHISPER_SERVER_PATH` / `WHISPER_SERVER_PORT` dacă este necesar.
+
+</details>
 
 ---
 
@@ -390,6 +422,9 @@ Acest instrument a fost creat pentru a minimiza interacțiunile cu API-ul Claude
 
 ## Variabile de mediu opționale
 
+<details markdown="1">
+<summary><b><code>WHISPER_*</code> · <code>FFMPEG_PATH</code></b> (10)</summary>
+
 | Variabilă | Descriere |
 |---|---|
 | `WHISPER_CLI_PATH` | Calea către whisper-cli.exe (obligatoriu) |
@@ -402,6 +437,8 @@ Acest instrument a fost creat pentru a minimiza interacțiunile cu API-ul Claude
 | `WHISPER_SERVER_PORT` | Portul localhost pentru serverul de model persistent (implicit 8571). Întotdeauna legat la `127.0.0.1`. |
 | `WHISPER_PRIVACY_MODE` | Când `true`, răspunsurile instrumentelor returnează doar metadate — niciun text de transcriere nu este transmis lui Claude. Pentru conținut reglementat sau confidențial. Poate fi suprascris per apel prin parametrul `privacy_mode`. Vezi [PRIVACY.md](PRIVACY.md). |
 | `WHISPER_CONSENT_ACKNOWLEDGED` | Când `true`, suprimă dezvăluirea de consimțământ unică per sesiune înainte de returnarea textului de transcriere. Setează după ce ai revizuit limitele de confidențialitate când memento-ul nu mai este necesar. Nu are efect când modul de confidențialitate este activ. |
+
+</details>
 
 ---
 

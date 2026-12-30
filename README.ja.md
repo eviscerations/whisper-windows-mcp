@@ -4,6 +4,10 @@
 
 [![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
 
+[ウェブサイト](https://shashin.studio/ja/whisper-mcp/) · [利用可能なツール](#利用可能なツール)
+
+[English](README.md) · [Español](README.es.md) · [Bahasa Indonesia](README.id.md) · **日本語** · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Română](README.ro.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md)
+
 Windows向けのネイティブMCP（Model Context Protocol）サーバーです。[whisper.cpp](https://github.com/ggml-org/whisper.cpp)を使用して、Claude Desktopで音声・動画ファイルをローカルに文字起こしできます。GPU加速、多言語対応、バッチ処理に対応しています。すべての文字起こし処理はローカルで実行 — 音声・動画ファイルやファイルパスが外部に送信されることは一切ありません。
 
 > **なぜこのパッケージが存在するのか？**
@@ -161,7 +165,9 @@ GPUが検出されVulkan加速が有効になっていることを確認しま�
 
 ## 利用可能なツール
 
-### `transcribe_audio`
+<details markdown="1">
+<summary><b><code>transcribe_audio</code></b></summary>
+
 単一ファイルを文字起こしします。長いファイルにはブロッキング（デフォルト）またはバックグラウンドモードに対応しています。
 
 | パラメータ | 説明 |
@@ -197,9 +203,11 @@ GPUが検出されVulkan加速が有効になっていることを確認しま�
 - `lrc` — ソースの隣に保存されるLRC歌詞/カラオケフォーマット
 - `csv` — ソースの隣に保存されるタイムスタンプ付きCSV
 
----
+</details>
 
-### `check_progress`
+<details markdown="1">
+<summary><b><code>check_progress</code></b></summary>
+
 `transcribe_audio`（background=true）で開始したバックグラウンド文字起こしジョブを監視します。
 
 経過時間、最後に処理されたタイムスタンプ、完了時のトランスクリプト全文を返します。
@@ -209,9 +217,11 @@ GPUが検出されVulkan加速が有効になっていることを確認しま�
 | `job_id` | `transcribe_audio`が返したジョブID |
 | `privacy_mode` | この確認のプライバシーモードを上書き。`true` = ジョブの開始方法に関わらずメタデータのみ。 |
 
----
+</details>
 
-### `start_batch`
+<details markdown="1">
+<summary><b><code>start_batch</code></b></summary>
+
 フォルダ内の未文字起こしファイルをすべて自動順次バッチ文字起こしします。時間順（短いものから）にソートし、バックグラウンドジョブとして1つずつ処理し、各出力を検証します。各ファイルが完了するとバッチは自動的に次に進みます — ポーリング不要。
 
 | パラメータ | 説明 |
@@ -222,18 +232,22 @@ GPUが検出されVulkan加速が有効になっていることを確認しま�
 | `output_format` | `timestamps`（デフォルト）または`text` |
 | `privacy_mode` | プライバシーモードを上書き。バッチ開始前に1回確認が必要。全ファイルが無人で処理。トランスクリプトテキストは返されない。 |
 
----
+</details>
 
-### `check_batch_progress`
+<details markdown="1">
+<summary><b><code>check_batch_progress</code></b></summary>
+
 実行中のバッチを監視します。現在のファイルが完了すると自動的に次のファイルに進みます。全体の進捗、タイムスタンプ付きの現在ファイル、失敗したファイルを返します。
 
 | パラメータ | 説明 |
 |---|---|
 | `batch_id` | `start_batch`が返したバッチID |
 
----
+</details>
 
-### `transcribe_batch`（インタラクティブ）
+<details markdown="1">
+<summary><b><code>transcribe_batch</code></b>（インタラクティブ）</summary>
+
 プレビューと確認を行いながら1ファイルずつ処理します。進めながらレビューしたい場合に便利です。
 
 | パラメータ | 説明 |
@@ -245,9 +259,11 @@ GPUが検出されVulkan加速が有効になっていることを確認しま�
 | `output_format` | `timestamps`（デフォルト）または`text` |
 | `privacy_mode` | プライバシーモードを上書き。確認が各ファイルの前に必要。メタデータのみ返される。 |
 
----
+</details>
 
-### `generate_subtitles`
+<details markdown="1">
+<summary><b><code>generate_subtitles</code></b></summary>
+
 字幕ファイルを生成します。言語自動検出と英語翻訳出力に対応。SRT（最も広い互換性）またはWebVTT（ウェブとHTML5動画）を出力します。
 
 | パラメータ | 説明 |
@@ -265,9 +281,11 @@ GPUが検出されVulkan加速が有効になっていることを確認しま�
 
 > Whisperの組み込み翻訳は**英語へのみ**対応しています。他の言語への翻訳は、字幕ファイルの内容を別途翻訳してください。
 
----
+</details>
 
-### `analyze_media`
+<details markdown="1">
+<summary><b><code>analyze_media</code></b></summary>
+
 文字起こし前にファイルを分析します。時間、サイズ、コーデック、推定文字起こし時間（CPUとGPU）を返します。フォルダの場合、文字起こし状態付きのソート可能な全ファイル一覧を表示します。
 
 | パラメータ | 説明 |
@@ -275,42 +293,54 @@ GPUが検出されVulkan加速が有効になっていることを確認しま�
 | `path` | 単一ファイルまたはフォルダへのパス（必須） |
 | `sort_by` | フォルダの場合：`duration`（デフォルト）、`name`、`size` |
 
----
+</details>
 
-### `check_config`
+<details markdown="1">
+<summary><b><code>check_config</code></b></summary>
+
 whisper-cli.exe、モデルファイル、FFmpegがすべてアクセス可能か確認します。問題が発生した場合はまずこれを実行してください。
 
----
+</details>
 
-### `list_models`
+<details markdown="1">
+<summary><b><code>list_models</code></b></summary>
+
 モデルディレクトリにインストール済みのWhisperモデルファイルを一覧表示します。ファイル名、サイズ、現在アクティブかどうか、量子化状態、推奨用途を表示します。ネットワーク接続不要 — ローカルファイルシステムのみを読み取ります。
 
----
+</details>
 
-### `download_model`
+<details markdown="1">
+<summary><b><code>download_model</code></b></summary>
+
 Hugging Faceからモデルファイルを直接モデルディレクトリにダウンロードします。信頼されたHugging Faceネームスペースからのみダウンロードします。ダウンロード後、`switch_model`でアクティベートしてください。
 
 | パラメータ | 説明 |
 |---|---|
 | `model_name` | ダウンロードするモデル名（例：`large-v3-turbo`、`large-v3-turbo-q5_0`、`medium.en-q5_0`） |
 
----
+</details>
 
-### `switch_model`
+<details markdown="1">
+<summary><b><code>switch_model</code></b></summary>
+
 Claude Desktopを再起動せずに現在のセッションのアクティブモデルを切り替えます。変更はセッションスコープです — 再起動後には保存されません。永続的にするには、設定の`WHISPER_MODEL`を更新してください。
 
 | パラメータ | 説明 |
 |---|---|
 | `model_name` | モデルファイル名（例：`ggml-large-v3-turbo.bin`）または完全パス。設定済みモデルディレクトリ内の`.bin`ファイルである必要があります。 |
 
----
+</details>
 
-### `check_system`
+<details markdown="1">
+<summary><b><code>check_system</code></b></summary>
+
 GPUハードウェアを検出しVulkan加速が利用可能か確認します。GPU名、VRAM、`ggml-vulkan.dll`の有無を報告し、ハードウェアに最適なモデルサイズを推奨します。
 
----
+</details>
 
-### `whisper_server`
+<details markdown="1">
+<summary><b><code>whisper_server</code></b></summary>
+
 **永続モデルサーバー**（whisper.cppの`whisper-server`）を起動、停止、または状態確認します。実行中はアクティブモデルがVRAMに常駐し、すべての`transcribe_audio` / `transcribe_batch`呼び出しがlocalhost経由で処理され、**ファイルごとのモデル再読み込みが発生しません** — 多数の短いファイルを文字起こしする際に大きな高速化となります。この場合、一度きりのモデル読み込みコストが支配的だからです。
 
 | パラメータ | 説明 |
@@ -322,6 +352,8 @@ GPUハードウェアを検出しVulkan加速が利用可能か確認します�
 - `127.0.0.1`のみにバインドされます — ネットワークに公開されることは一切ありません。
 - サーバー起動中は、ワンショットCLIを必要とする操作 — バックグラウンドジョブ、`start_batch`、`generate_subtitles`、`lrc`/`csv`出力、およびHTTP APIが受け付けない高度なper-call オプション（`beam_size`、`best_of`、`word_timestamps`、`diarize`、`tinydiarize`、`vad_model`、`offset_t`、`duration`）— は、サイレントに無視されるのではなく「まずサーバーを停止してください」というメッセージとともに**拒否**されます。これにより2つ目のエンジンがGPUを奪い合うことは決してありません。
 - `whisper-server.exe`が必要です（`whisper-cli.exe`と一緒に同梱されています）。必要に応じて`WHISPER_SERVER_PATH` / `WHISPER_SERVER_PORT`で設定してください。
+
+</details>
 
 ---
 
@@ -390,6 +422,9 @@ whisper-windows-mcpには機密および規制対象コンテンツ向けの組�
 
 ## オプションの環境変数
 
+<details markdown="1">
+<summary><b><code>WHISPER_*</code> · <code>FFMPEG_PATH</code></b> (10)</summary>
+
 | 変数 | 説明 |
 |---|---|
 | `WHISPER_CLI_PATH` | whisper-cli.exeへのパス（必須） |
@@ -402,6 +437,8 @@ whisper-windows-mcpには機密および規制対象コンテンツ向けの組�
 | `WHISPER_SERVER_PORT` | 永続モデルサーバーのlocalhostポート（デフォルト8571）。常に`127.0.0.1`にバインドされます。 |
 | `WHISPER_PRIVACY_MODE` | `true`の場合、すべてのツールレスポンスはメタデータのみを返し、トランスクリプトテキストはClaudeのAPIに送信されません。規制対象または機密性の高いコンテンツに使用します。per-callで`privacy_mode`パラメータを使用して上書き可能。[PRIVACY.md](PRIVACY.md)を参照。 |
 | `WHISPER_CONSENT_ACKNOWLEDGED` | `true`の場合、トランスクリプトテキストが返される前の一回限りのセッション同意開示をスキップします。プライバシーの境界を理解し、リマインダーが不要になったら設定してください。プライバシーモードが有効な場合には効果がありません。 |
+
+</details>
 
 ---
 

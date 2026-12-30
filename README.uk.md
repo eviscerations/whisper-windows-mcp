@@ -4,6 +4,10 @@
 
 [![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
 
+[Вебсайт](https://shashin.studio/whisper-mcp/) · [Доступні інструменти](#доступні-інструменти)
+
+[English](README.md) · [Español](README.es.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Română](README.ro.md) · **Українська** · [Tiếng Việt](README.vi.md)
+
 Нативний MCP-сервер (Model Context Protocol) для Windows. Використовує [whisper.cpp](https://github.com/ggml-org/whisper.cpp) для транскрибування аудіо та відеофайлів локально в Claude Desktop — з апаратним прискоренням GPU, підтримкою багатьох мов і пакетним опрацюванням. Уся транскрипція виконується локально — жодні аудіо-, відеофайли чи шляхи до файлів не передаються назовні.
 
 > **Чому існує цей пакет?**
@@ -161,7 +165,9 @@ npm install -g whisper-windows-mcp
 
 ## Доступні інструменти
 
-### `transcribe_audio`
+<details markdown="1">
+<summary><b><code>transcribe_audio</code></b></summary>
+
 Транскрибує один файл. Підтримує блокувальний (типово) або фоновий режим для довгих файлів.
 
 | Параметр | Опис |
@@ -197,9 +203,11 @@ npm install -g whisper-windows-mcp
 - `lrc` — формат LRC текстів/караоке, збережений поруч із джерелом
 - `csv` — CSV з мітками часу, збережений поруч із джерелом
 
----
+</details>
 
-### `check_progress`
+<details markdown="1">
+<summary><b><code>check_progress</code></b></summary>
+
 Стежить за фоновим завданням транскрипції, запущеним через `transcribe_audio` (background=true).
 
 Повертає минулий час, останню опрацьовану мітку часу і повну транскрипцію після завершення.
@@ -209,9 +217,11 @@ npm install -g whisper-windows-mcp
 | `job_id` | ID завдання, повернений `transcribe_audio` |
 | `privacy_mode` | Перевизначити режим конфіденційності для цієї перевірки. `true` = лише метадані, незалежно від способу запуску завдання. |
 
----
+</details>
 
-### `start_batch`
+<details markdown="1">
+<summary><b><code>start_batch</code></b></summary>
+
 Автоматично і послідовно транскрибує всі ще не транскрибовані файли в теці. Сортує за тривалістю (від найкоротших), опрацьовує по одному як фонові завдання, перевіряє кожен результат. Пакет самостійно просувається після завершення кожного файлу — опитування не потрібно.
 
 | Параметр | Опис |
@@ -222,18 +232,22 @@ npm install -g whisper-windows-mcp
 | `output_format` | `timestamps` (типово) або `text` |
 | `privacy_mode` | Перевизначити режим конфіденційності. Перед початком пакету потрібне одне підтвердження; далі всі файли опрацьовуються без нагляду. Текст транскрипції не повертається. |
 
----
+</details>
 
-### `check_batch_progress`
+<details markdown="1">
+<summary><b><code>check_batch_progress</code></b></summary>
+
 Стежить за запущеним пакетом. Автоматично переходить до наступного файлу після завершення поточного. Повертає загальний прогрес, поточний файл з міткою часу і файли з помилками.
 
 | Параметр | Опис |
 |---|---|
 | `batch_id` | ID пакету, повернений `start_batch` |
 
----
+</details>
 
-### `transcribe_batch` (інтерактивний)
+<details markdown="1">
+<summary><b><code>transcribe_batch</code></b> (інтерактивний)</summary>
+
 Опрацьовує файли по одному з попереднім переглядом і підтвердженням перед кожним. Корисно, коли хочеться переглядати результати в процесі.
 
 | Параметр | Опис |
@@ -245,9 +259,11 @@ npm install -g whisper-windows-mcp
 | `output_format` | `timestamps` (типово) або `text` |
 | `privacy_mode` | Перевизначити режим конфіденційності. Підтвердження потрібне перед кожним файлом; повертаються лише метадані. |
 
----
+</details>
 
-### `generate_subtitles`
+<details markdown="1">
+<summary><b><code>generate_subtitles</code></b></summary>
+
 Створює файли субтитрів. Підтримує автовизначення мови та вивід перекладу англійською. Виводить SRT (найширша сумісність) або WebVTT (веб і HTML5 відео).
 
 | Параметр | Опис |
@@ -265,9 +281,11 @@ npm install -g whisper-windows-mcp
 
 > Вбудований переклад Whisper перекладає **лише на англійську**. Для інших цільових мов перекладайте вміст .srt-файлу окремо.
 
----
+</details>
 
-### `analyze_media`
+<details markdown="1">
+<summary><b><code>analyze_media</code></b></summary>
+
 Аналізує файли перед транскрипцією. Повертає тривалість, розмір, кодек і орієнтовний час транскрипції на CPU та GPU. Для теки показує всі файли у таблиці з можливістю сортування й статусом транскрипції.
 
 | Параметр | Опис |
@@ -275,42 +293,54 @@ npm install -g whisper-windows-mcp
 | `path` | Шлях до окремого файлу або теки (обов'язково) |
 | `sort_by` | Для теки: `duration` (типово), `name` або `size` |
 
----
+</details>
 
-### `check_config`
+<details markdown="1">
+<summary><b><code>check_config</code></b></summary>
+
 Перевіряє, чи доступні whisper-cli.exe, файл моделі та FFmpeg. Запускайте це першим, якщо щось не працює.
 
----
+</details>
 
-### `list_models`
+<details markdown="1">
+<summary><b><code>list_models</code></b></summary>
+
 Перелічує всі встановлені файли моделей Whisper у вашій теці моделей. Показує ім'я файлу, розмір, чи активна модель, статус квантизації та рекомендовані випадки використання. Без мережевих запитів — лише читання локальної файлової системи.
 
----
+</details>
 
-### `download_model`
+<details markdown="1">
+<summary><b><code>download_model</code></b></summary>
+
 Завантажує модель Whisper безпосередньо з Hugging Face до вашої теки моделей. Завантажує лише з довірених просторів імен Hugging Face. Після завантаження активуйте через `switch_model`.
 
 | Параметр | Опис |
 |---|---|
 | `model_name` | Назва моделі для завантаження, наприклад `large-v3-turbo`, `large-v3-turbo-q5_0`, `medium.en-q5_0` |
 
----
+</details>
 
-### `switch_model`
+<details markdown="1">
+<summary><b><code>switch_model</code></b></summary>
+
 Перемикає активну модель Whisper для поточного сеансу без перезапуску Claude Desktop. Зміна діє лише в межах сеансу — після перезапуску не зберігається. Щоб зробити постійним, оновіть `WHISPER_MODEL` у конфігурації.
 
 | Параметр | Опис |
 |---|---|
 | `model_name` | Ім'я файлу моделі (наприклад `ggml-large-v3-turbo.bin`) або повний шлях. Має бути `.bin`-файлом у налаштованій теці моделей. |
 
----
+</details>
 
-### `check_system`
+<details markdown="1">
+<summary><b><code>check_system</code></b></summary>
+
 Визначає апаратне забезпечення GPU і перевіряє доступність прискорення Vulkan. Повідомляє назву GPU, обсяг VRAM, наявність `ggml-vulkan.dll` і рекомендує найкращий розмір моделі для вашого обладнання.
 
----
+</details>
 
-### `whisper_server`
+<details markdown="1">
+<summary><b><code>whisper_server</code></b></summary>
+
 Запускає, зупиняє або перевіряє **постійний сервер моделі** (`whisper-server` від whisper.cpp). Поки він працює, активна модель залишається резидентною у VRAM, і кожен виклик `transcribe_audio` / `transcribe_batch` обслуговується через localhost **без перезавантаження моделі для кожного файлу** — значне прискорення при транскрибуванні багатьох коротких файлів, де одноразова вартість завантаження моделі інакше домінує.
 
 | Параметр | Опис |
@@ -322,6 +352,8 @@ npm install -g whisper-windows-mcp
 - Прив'язаний лише до `127.0.0.1` — ніколи не відкривається в мережу.
 - Поки сервер працює, операції, що потребують одноразового CLI — фонові завдання, `start_batch`, `generate_subtitles`, вивід `lrc`/`csv` і розширені параметри для окремого виклику, які не підтримує HTTP API (`beam_size`, `best_of`, `word_timestamps`, `diarize`, `tinydiarize`, `vad_model`, `offset_t`, `duration`) — **відхиляються** з повідомленням «спочатку зупиніть сервер» замість тихого ігнорування, тож жоден другий рушій ніколи не конкурує за GPU.
 - Потребує `whisper-server.exe` (постачається разом із `whisper-cli.exe`). За потреби налаштуйте через `WHISPER_SERVER_PATH` / `WHISPER_SERVER_PORT`.
+
+</details>
 
 ---
 
@@ -390,6 +422,9 @@ whisper-windows-mcp містить вбудовану архітектуру к�
 
 ## Додаткові змінні середовища
 
+<details markdown="1">
+<summary><b><code>WHISPER_*</code> · <code>FFMPEG_PATH</code></b> (10)</summary>
+
 | Змінна | Опис |
 |---|---|
 | `WHISPER_CLI_PATH` | Шлях до whisper-cli.exe (обов'язково) |
@@ -402,6 +437,8 @@ whisper-windows-mcp містить вбудовану архітектуру к�
 | `WHISPER_SERVER_PORT` | Localhost-порт для постійного сервера моделі (типово 8571). Завжди прив'язаний до `127.0.0.1`. |
 | `WHISPER_PRIVACY_MODE` | При значенні `true` всі відповіді інструментів повертають лише метадані — жоден текст транскрипції не передається Claude. Для регульованого або конфіденційного контенту. Може бути перевизначено для окремого виклику через параметр `privacy_mode`. Дивіться [PRIVACY.md](PRIVACY.md). |
 | `WHISPER_CONSENT_ACKNOWLEDGED` | При значенні `true` пропускає одноразове розкриття згоди сеансу перед поверненням тексту транскрипції. Встановіть після ознайомлення з межами конфіденційності, коли нагадування більше не потрібне. Не має ефекту, коли режим конфіденційності активний. |
+
+</details>
 
 ---
 

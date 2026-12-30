@@ -4,6 +4,10 @@
 
 [![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
 
+[Website](https://shashin.studio/whisper-mcp/) · [Available tools](#available-tools)
+
+**English** · [Español](README.es.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Română](README.ro.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md)
+
 A Windows-native MCP (Model Context Protocol) server that lets Claude Desktop transcribe audio and video files locally using [whisper.cpp](https://github.com/ggml-org/whisper.cpp) — with GPU acceleration, multilingual support, and batch processing. All transcription runs locally — no audio, video, or file paths ever leave your machine.
 
 > **Why does this exist?**
@@ -161,7 +165,9 @@ This confirms your GPU is detected and Vulkan acceleration is active.
 
 ## Available tools
 
-### `transcribe_audio`
+<details markdown="1">
+<summary><b><code>transcribe_audio</code></b></summary>
+
 Transcribe a single file. Supports blocking (default) or background mode for long files.
 
 | Parameter | Description |
@@ -197,9 +203,11 @@ Transcribe a single file. Supports blocking (default) or background mode for lon
 - `lrc` — LRC lyrics/karaoke format saved next to source
 - `csv` — CSV with timestamps saved next to source
 
----
+</details>
 
-### `check_progress`
+<details markdown="1">
+<summary><b><code>check_progress</code></b></summary>
+
 Monitor a background transcription job started with `transcribe_audio` (background=true).
 
 Returns elapsed time, last processed timestamp, and the full transcript when complete.
@@ -209,9 +217,11 @@ Returns elapsed time, last processed timestamp, and the full transcript when com
 | `job_id` | Job ID returned by `transcribe_audio` |
 | `privacy_mode` | Override privacy mode for this check. `true` = metadata only, regardless of how the job was started. |
 
----
+</details>
 
-### `start_batch`
+<details markdown="1">
+<summary><b><code>start_batch</code></b></summary>
+
 Automated sequential batch transcription of all untranscribed files in a folder. Sorts by duration (shortest first), processes one at a time as background jobs, validates each output. Batch self-advances when each file finishes — no polling required.
 
 | Parameter | Description |
@@ -222,18 +232,22 @@ Automated sequential batch transcription of all untranscribed files in a folder.
 | `output_format` | `timestamps` (default) or `text` |
 | `privacy_mode` | Override privacy mode. One confirmation required before batch start; all files then process unattended. No transcript text returned. |
 
----
+</details>
 
-### `check_batch_progress`
+<details markdown="1">
+<summary><b><code>check_batch_progress</code></b></summary>
+
 Monitor a running batch. Automatically advances to the next file when the current one finishes. Returns overall progress, current file with timestamp, and any failed files.
 
 | Parameter | Description |
 |---|---|
 | `batch_id` | Batch ID returned by `start_batch` |
 
----
+</details>
 
-### `transcribe_batch` (interactive)
+<details markdown="1">
+<summary><b><code>transcribe_batch</code></b> (interactive)</summary>
+
 Process files one at a time with a preview and confirmation before each. Useful when you want to review as you go.
 
 | Parameter | Description |
@@ -245,9 +259,11 @@ Process files one at a time with a preview and confirmation before each. Useful 
 | `output_format` | `timestamps` (default) or `text` |
 | `privacy_mode` | Override privacy mode. Confirmation required before each file; metadata only returned. |
 
----
+</details>
 
-### `generate_subtitles`
+<details markdown="1">
+<summary><b><code>generate_subtitles</code></b></summary>
+
 Generate subtitle files. Supports automatic language detection and English translation output. Outputs SRT (widest compatibility) or WebVTT (web and HTML5 video).
 
 | Parameter | Description |
@@ -265,9 +281,11 @@ When both native and translation are requested, two files are saved next to the 
 
 > Whisper's built-in translation only translates **to English**. For other target languages, translate the subtitle file contents separately.
 
----
+</details>
 
-### `analyze_media`
+<details markdown="1">
+<summary><b><code>analyze_media</code></b></summary>
+
 Analyze files before committing to transcription. Returns duration, size, codec, and estimated transcription time on CPU and GPU. For folders, shows all files in a sortable table with transcription status.
 
 | Parameter | Description |
@@ -275,42 +293,54 @@ Analyze files before committing to transcription. Returns duration, size, codec,
 | `path` | Path to a single file or folder (required) |
 | `sort_by` | For folders: `duration` (default), `name`, or `size` |
 
----
+</details>
 
-### `check_config`
+<details markdown="1">
+<summary><b><code>check_config</code></b></summary>
+
 Verify whisper-cli.exe, the model file, and FFmpeg are all accessible. Run this first if anything is failing.
 
----
+</details>
 
-### `list_models`
+<details markdown="1">
+<summary><b><code>list_models</code></b></summary>
+
 List all Whisper model files installed in your models directory. Shows filename, size, whether it is currently active, quantization status, and recommended use case. No network calls — reads local filesystem only.
 
----
+</details>
 
-### `download_model`
+<details markdown="1">
+<summary><b><code>download_model</code></b></summary>
+
 Download a Whisper model directly from Hugging Face into your models directory. Only downloads from trusted Hugging Face namespaces. After downloading, use `switch_model` to activate it.
 
 | Parameter | Description |
 |---|---|
 | `model_name` | Model name to download, e.g. `large-v3-turbo`, `large-v3-turbo-q5_0`, `medium.en-q5_0` |
 
----
+</details>
 
-### `switch_model`
+<details markdown="1">
+<summary><b><code>switch_model</code></b></summary>
+
 Switch the active Whisper model for the current session without restarting Claude Desktop. Change is session-scoped — does not persist after restart. To make permanent, update `WHISPER_MODEL` in your config.
 
 | Parameter | Description |
 |---|---|
 | `model_name` | Model filename (e.g. `ggml-large-v3-turbo.bin`) or full path. Must be a `.bin` file in the configured models directory. |
 
----
+</details>
 
-### `check_system`
+<details markdown="1">
+<summary><b><code>check_system</code></b></summary>
+
 Detect GPU hardware and verify Vulkan acceleration is available. Reports GPU name, VRAM, whether `ggml-vulkan.dll` is present, and recommends the best model size for your hardware.
 
----
+</details>
 
-### `whisper_server`
+<details markdown="1">
+<summary><b><code>whisper_server</code></b></summary>
+
 Start, stop, or check the **persistent model server** (whisper.cpp's `whisper-server`). While running, the active model stays resident in VRAM and every `transcribe_audio` / `transcribe_batch` call is served over localhost with **no per-file model reload** — a large speedup when transcribing many short files, where the one-time model-load cost otherwise dominates.
 
 | Parameter | Description |
@@ -322,6 +352,8 @@ Start, stop, or check the **persistent model server** (whisper.cpp's `whisper-se
 - Bound to `127.0.0.1` only — never exposed on the network.
 - While the server is up, operations that need the one-shot CLI — background jobs, `start_batch`, `generate_subtitles`, `lrc`/`csv` output, and advanced per-call options the HTTP API doesn't honor (`beam_size`, `best_of`, `word_timestamps`, `diarize`, `tinydiarize`, `vad_model`, `offset_t`, `duration`) — are **refused** with a "stop the server first" message rather than silently ignored, so no second engine ever contends for the GPU.
 - Requires `whisper-server.exe` (ships alongside `whisper-cli.exe`). Configure with `WHISPER_SERVER_PATH` / `WHISPER_SERVER_PORT` if needed.
+
+</details>
 
 ---
 
@@ -390,6 +422,9 @@ This tool is built to minimize Claude API interactions. The entire transcription
 
 ## Optional environment variables
 
+<details markdown="1">
+<summary><b><code>WHISPER_*</code> · <code>FFMPEG_PATH</code></b> (10)</summary>
+
 | Variable | Description |
 |---|---|
 | `WHISPER_CLI_PATH` | Path to whisper-cli.exe (required) |
@@ -402,6 +437,8 @@ This tool is built to minimize Claude API interactions. The entire transcription
 | `WHISPER_SERVER_PORT` | Localhost port for the persistent model server (default 8571). Always bound to `127.0.0.1`. |
 | `WHISPER_PRIVACY_MODE` | When `true`, all tool responses return metadata only — no transcript text transmitted to Claude's API. For regulated or confidential content. Can be overridden per-call with the `privacy_mode` parameter. See [PRIVACY.md](PRIVACY.md). |
 | `WHISPER_CONSENT_ACKNOWLEDGED` | When `true`, skips the one-time session consent disclosure shown before transcript text is returned. Set after you understand the privacy boundary and no longer need the reminder. Has no effect when privacy mode is active. |
+
+</details>
 
 ---
 
