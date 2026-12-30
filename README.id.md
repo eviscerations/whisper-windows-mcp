@@ -4,6 +4,10 @@
 
 [![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
 
+[Situs web](https://shashin.studio/whisper-mcp/) · [Alat yang Tersedia](#alat-yang-tersedia)
+
+[English](README.md) · [Español](README.es.md) · **Bahasa Indonesia** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Română](README.ro.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md)
+
 Server MCP (Model Context Protocol) khusus Windows. Menggunakan [whisper.cpp](https://github.com/ggml-org/whisper.cpp) untuk transkripsi file audio dan video secara lokal di Claude Desktop — dengan akselerasi GPU, dukungan multibahasa, dan pemrosesan batch. Semua transkripsi berjalan secara lokal — tidak ada file audio, video, maupun jalur file yang dikirim keluar.
 
 > **Mengapa paket ini ada?**
@@ -161,7 +165,9 @@ Ini mengkonfirmasi GPU Anda terdeteksi dan akselerasi Vulkan aktif.
 
 ## Alat yang Tersedia
 
-### `transcribe_audio`
+<details markdown="1">
+<summary><b><code>transcribe_audio</code></b></summary>
+
 Transkripsi satu file. Mendukung mode pemblokiran (default) atau latar belakang untuk file panjang.
 
 | Parameter | Deskripsi |
@@ -197,9 +203,11 @@ Transkripsi satu file. Mendukung mode pemblokiran (default) atau latar belakang 
 - `lrc` — format lirik/karaoke LRC disimpan di sebelah sumber
 - `csv` — CSV dengan timestamp disimpan di sebelah sumber
 
----
+</details>
 
-### `check_progress`
+<details markdown="1">
+<summary><b><code>check_progress</code></b></summary>
+
 Pantau tugas transkripsi latar belakang yang dimulai dengan `transcribe_audio` (background=true).
 
 Mengembalikan waktu yang telah berlalu, timestamp terakhir yang diproses, dan transkrip lengkap saat selesai.
@@ -209,9 +217,11 @@ Mengembalikan waktu yang telah berlalu, timestamp terakhir yang diproses, dan tr
 | `job_id` | ID tugas yang dikembalikan oleh `transcribe_audio` |
 | `privacy_mode` | Override mode privasi untuk pemeriksaan ini. `true` = hanya metadata, terlepas dari cara tugas dimulai. |
 
----
+</details>
 
-### `start_batch`
+<details markdown="1">
+<summary><b><code>start_batch</code></b></summary>
+
 Transkripsi berurutan otomatis semua file yang belum ditranskripsi dalam folder. Diurutkan berdasarkan durasi (terpendek dulu), diproses satu per satu sebagai tugas latar belakang, memvalidasi setiap output. Batch maju sendiri saat setiap file selesai — tidak perlu polling.
 
 | Parameter | Deskripsi |
@@ -222,18 +232,22 @@ Transkripsi berurutan otomatis semua file yang belum ditranskripsi dalam folder.
 | `output_format` | `timestamps` (default) atau `text` |
 | `privacy_mode` | Override mode privasi. Satu konfirmasi diperlukan sebelum batch dimulai; semua file kemudian diproses tanpa pengawasan. Tidak ada teks transkrip yang dikembalikan. |
 
----
+</details>
 
-### `check_batch_progress`
+<details markdown="1">
+<summary><b><code>check_batch_progress</code></b></summary>
+
 Pantau batch yang sedang berjalan. Secara otomatis maju ke file berikutnya saat file saat ini selesai. Mengembalikan kemajuan keseluruhan, file saat ini dengan timestamp, dan file yang gagal.
 
 | Parameter | Deskripsi |
 |---|---|
 | `batch_id` | ID batch yang dikembalikan oleh `start_batch` |
 
----
+</details>
 
-### `transcribe_batch` (interaktif)
+<details markdown="1">
+<summary><b><code>transcribe_batch</code></b> (interaktif)</summary>
+
 Proses file satu per satu dengan pratinjau dan konfirmasi sebelum masing-masing. Berguna saat Anda ingin meninjau seiring berjalannya proses.
 
 | Parameter | Deskripsi |
@@ -245,9 +259,11 @@ Proses file satu per satu dengan pratinjau dan konfirmasi sebelum masing-masing.
 | `output_format` | `timestamps` (default) atau `text` |
 | `privacy_mode` | Override mode privasi. Konfirmasi diperlukan sebelum setiap file; hanya metadata yang dikembalikan. |
 
----
+</details>
 
-### `generate_subtitles`
+<details markdown="1">
+<summary><b><code>generate_subtitles</code></b></summary>
+
 Buat file subtitle. Mendukung deteksi bahasa otomatis dan output terjemahan bahasa Inggris. Menghasilkan SRT (kompatibilitas terluas) atau WebVTT (web dan video HTML5).
 
 | Parameter | Deskripsi |
@@ -265,9 +281,11 @@ Saat keduanya diminta, dua file disimpan di sebelah sumber:
 
 > Terjemahan bawaan Whisper hanya menerjemahkan **ke bahasa Inggris**. Untuk bahasa target lain, terjemahkan konten file subtitle secara terpisah.
 
----
+</details>
 
-### `analyze_media`
+<details markdown="1">
+<summary><b><code>analyze_media</code></b></summary>
+
 Analisis file sebelum melakukan transkripsi. Mengembalikan durasi, ukuran, codec, dan perkiraan waktu transkripsi di CPU dan GPU. Untuk folder, menampilkan semua file dalam tabel yang dapat diurutkan dengan status transkripsi.
 
 | Parameter | Deskripsi |
@@ -275,42 +293,54 @@ Analisis file sebelum melakukan transkripsi. Mengembalikan durasi, ukuran, codec
 | `path` | Jalur ke file tunggal atau folder (wajib) |
 | `sort_by` | Untuk folder: `duration` (default), `name`, atau `size` |
 
----
+</details>
 
-### `check_config`
+<details markdown="1">
+<summary><b><code>check_config</code></b></summary>
+
 Verifikasi whisper-cli.exe, file model, dan FFmpeg semuanya dapat diakses. Jalankan ini terlebih dahulu jika ada yang tidak berfungsi.
 
----
+</details>
 
-### `list_models`
+<details markdown="1">
+<summary><b><code>list_models</code></b></summary>
+
 Daftar semua file model Whisper yang terpasang di direktori model Anda. Menampilkan nama file, ukuran, apakah sedang aktif, status kuantisasi, dan kasus penggunaan yang direkomendasikan. Tidak ada panggilan jaringan — hanya membaca sistem file lokal.
 
----
+</details>
 
-### `download_model`
+<details markdown="1">
+<summary><b><code>download_model</code></b></summary>
+
 Unduh model Whisper langsung dari Hugging Face ke direktori model Anda. Hanya mengunduh dari namespace Hugging Face yang terpercaya. Setelah mengunduh, gunakan `switch_model` untuk mengaktifkannya.
 
 | Parameter | Deskripsi |
 |---|---|
 | `model_name` | Nama model yang akan diunduh, misalnya `large-v3-turbo`, `large-v3-turbo-q5_0`, `medium.en-q5_0` |
 
----
+</details>
 
-### `switch_model`
+<details markdown="1">
+<summary><b><code>switch_model</code></b></summary>
+
 Ganti model Whisper aktif untuk sesi saat ini tanpa me-restart Claude Desktop. Perubahan hanya berlaku untuk sesi — tidak tersimpan setelah restart. Untuk membuat permanen, perbarui `WHISPER_MODEL` di konfigurasi Anda.
 
 | Parameter | Deskripsi |
 |---|---|
 | `model_name` | Nama file model (misalnya `ggml-large-v3-turbo.bin`) atau jalur lengkap. Harus berupa file `.bin` di direktori model yang dikonfigurasi. |
 
----
+</details>
 
-### `check_system`
+<details markdown="1">
+<summary><b><code>check_system</code></b></summary>
+
 Deteksi hardware GPU dan konfirmasi akselerasi Vulkan tersedia. Melaporkan nama GPU, VRAM, apakah `ggml-vulkan.dll` ada, dan merekomendasikan ukuran model terbaik untuk hardware Anda.
 
----
+</details>
 
-### `whisper_server`
+<details markdown="1">
+<summary><b><code>whisper_server</code></b></summary>
+
 Jalankan, hentikan, atau periksa **server model persisten** (`whisper-server` milik whisper.cpp). Selama berjalan, model aktif tetap berada di VRAM dan setiap panggilan `transcribe_audio` / `transcribe_batch` dilayani melalui localhost dengan **tanpa pemuatan ulang model per file** — percepatan besar saat mentranskrip banyak file pendek, di mana biaya pemuatan model satu kali biasanya mendominasi.
 
 | Parameter | Deskripsi |
@@ -322,6 +352,8 @@ Jalankan, hentikan, atau periksa **server model persisten** (`whisper-server` mi
 - Terikat hanya ke `127.0.0.1` — tidak pernah terekspos di jaringan.
 - Selama server aktif, operasi yang memerlukan CLI sekali-jalan — tugas latar belakang, `start_batch`, `generate_subtitles`, output `lrc`/`csv`, dan opsi per-panggilan lanjutan yang tidak didukung API HTTP (`beam_size`, `best_of`, `word_timestamps`, `diarize`, `tinydiarize`, `vad_model`, `offset_t`, `duration`) — akan **ditolak** dengan pesan "hentikan server terlebih dahulu" alih-alih diabaikan secara diam-diam, sehingga tidak ada mesin kedua yang pernah bersaing untuk GPU.
 - Memerlukan `whisper-server.exe` (dikirim bersama `whisper-cli.exe`). Konfigurasikan dengan `WHISPER_SERVER_PATH` / `WHISPER_SERVER_PORT` jika diperlukan.
+
+</details>
 
 ---
 
@@ -390,6 +422,9 @@ Alat ini dibangun untuk meminimalkan interaksi Claude API. Seluruh alur kerja tr
 
 ## Variabel Lingkungan Opsional
 
+<details markdown="1">
+<summary><b><code>WHISPER_*</code> · <code>FFMPEG_PATH</code></b> (10)</summary>
+
 | Variabel | Deskripsi |
 |---|---|
 | `WHISPER_CLI_PATH` | Jalur ke whisper-cli.exe (wajib) |
@@ -402,6 +437,8 @@ Alat ini dibangun untuk meminimalkan interaksi Claude API. Seluruh alur kerja tr
 | `WHISPER_SERVER_PORT` | Port localhost untuk server model persisten (default 8571). Selalu terikat ke `127.0.0.1`. |
 | `WHISPER_PRIVACY_MODE` | Saat `true`, semua respons alat hanya mengembalikan metadata — tidak ada teks transkrip yang dikirimkan ke API Claude. Untuk konten yang diatur atau rahasia. Dapat di-override per-panggilan dengan parameter `privacy_mode`. Lihat [PRIVACY.md](PRIVACY.md). |
 | `WHISPER_CONSENT_ACKNOWLEDGED` | Saat `true`, melewati pengungkapan persetujuan sesi satu kali yang ditampilkan sebelum teks transkrip dikembalikan. Atur setelah Anda memahami batas privasi dan tidak lagi membutuhkan pengingat. Tidak berpengaruh saat mode privasi aktif. |
+
+</details>
 
 ---
 

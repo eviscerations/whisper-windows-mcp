@@ -4,6 +4,10 @@
 
 [![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
 
+[Strona internetowa](https://shashin.studio/whisper-mcp/) · [Dostępne narzędzia](#dostępne-narzędzia)
+
+[English](README.md) · [Español](README.es.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Polski** · [Português (Brasil)](README.pt-BR.md) · [Română](README.ro.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md)
+
 Natywny serwer MCP (Model Context Protocol) dla Windows. Używa [whisper.cpp](https://github.com/ggml-org/whisper.cpp) do lokalnej transkrypcji plików audio i wideo w Claude Desktop — z akceleracją GPU, obsługą wielu języków i przetwarzaniem wsadowym. Cała transkrypcja odbywa się lokalnie — żadne pliki audio, wideo ani ścieżki do plików nie są wysyłane na zewnątrz.
 
 > **Dlaczego ten pakiet istnieje?**
@@ -161,7 +165,9 @@ Potwierdzi to, że GPU zostało wykryte i akceleracja Vulkan jest aktywna.
 
 ## Dostępne narzędzia
 
-### `transcribe_audio`
+<details markdown="1">
+<summary><b><code>transcribe_audio</code></b></summary>
+
 Transkrybuje pojedynczy plik. Obsługuje tryb blokujący (domyślny) lub działający w tle dla długich plików.
 
 | Parametr | Opis |
@@ -197,9 +203,11 @@ Transkrybuje pojedynczy plik. Obsługuje tryb blokujący (domyślny) lub działa
 - `lrc` — format LRC tekstu/karaoke zapisany obok źródła
 - `csv` — CSV ze znacznikami czasu zapisany obok źródła
 
----
+</details>
 
-### `check_progress`
+<details markdown="1">
+<summary><b><code>check_progress</code></b></summary>
+
 Monitoruje zadanie transkrypcji w tle uruchomione przez `transcribe_audio` (background=true).
 
 Zwraca czas, który upłynął, ostatni przetworzony znacznik czasu i kompletną transkrypcję po zakończeniu.
@@ -209,9 +217,11 @@ Zwraca czas, który upłynął, ostatni przetworzony znacznik czasu i kompletną
 | `job_id` | ID zadania zwrócone przez `transcribe_audio` |
 | `privacy_mode` | Zastąp tryb prywatności dla tego sprawdzenia. `true` = tylko metadane, niezależnie od sposobu uruchomienia zadania. |
 
----
+</details>
 
-### `start_batch`
+<details markdown="1">
+<summary><b><code>start_batch</code></b></summary>
+
 Automatycznie i sekwencyjnie transkrybuje wszystkie jeszcze niestranstrybuowane pliki w folderze. Sortuje według czasu trwania (najkrótsze pierwsze), przetwarza jeden po drugim jako zadania w tle i weryfikuje każdy wynik. Partia samodzielnie przesuwa się po zakończeniu każdego pliku — odpytywanie nie jest wymagane.
 
 | Parametr | Opis |
@@ -222,18 +232,22 @@ Automatycznie i sekwencyjnie transkrybuje wszystkie jeszcze niestranstrybuowane 
 | `output_format` | `timestamps` (domyślnie) lub `text` |
 | `privacy_mode` | Zastąp tryb prywatności. Przed rozpoczęciem partii wymagane jest jedno potwierdzenie; następnie wszystkie pliki są przetwarzane bez nadzoru. Tekst transkrypcji nie jest zwracany. |
 
----
+</details>
 
-### `check_batch_progress`
+<details markdown="1">
+<summary><b><code>check_batch_progress</code></b></summary>
+
 Monitoruje uruchomioną partię. Automatycznie przechodzi do następnego pliku po zakończeniu bieżącego. Zwraca ogólny postęp, bieżący plik ze znacznikiem czasu i pliki z błędami.
 
 | Parametr | Opis |
 |---|---|
 | `batch_id` | ID partii zwrócone przez `start_batch` |
 
----
+</details>
 
-### `transcribe_batch` (interaktywny)
+<details markdown="1">
+<summary><b><code>transcribe_batch</code></b> (interaktywny)</summary>
+
 Przetwarza pliki jeden po jednym z podglądem i potwierdzeniem przed każdym. Przydatne gdy chcesz przeglądać wyniki w trakcie.
 
 | Parametr | Opis |
@@ -245,9 +259,11 @@ Przetwarza pliki jeden po jednym z podglądem i potwierdzeniem przed każdym. Pr
 | `output_format` | `timestamps` (domyślnie) lub `text` |
 | `privacy_mode` | Zastąp tryb prywatności. Potwierdzenie wymagane przed każdym plikiem; zwracane są tylko metadane. |
 
----
+</details>
 
-### `generate_subtitles`
+<details markdown="1">
+<summary><b><code>generate_subtitles</code></b></summary>
+
 Generuje pliki napisów. Obsługuje automatyczne wykrywanie języka i wyjście z tłumaczeniem na angielski. Generuje SRT (największa kompatybilność) lub WebVTT (web i HTML5 wideo).
 
 | Parametr | Opis |
@@ -265,9 +281,11 @@ Gdy oba są żądane, dwa pliki są zapisywane obok źródła:
 
 > Wbudowane tłumaczenie Whisper tłumaczy tylko **na angielski**. Dla innych języków docelowych przetłumacz zawartość pliku .srt osobno.
 
----
+</details>
 
-### `analyze_media`
+<details markdown="1">
+<summary><b><code>analyze_media</code></b></summary>
+
 Analizuje pliki przed transkrypcją. Zwraca czas trwania, rozmiar, kodek i szacowany czas transkrypcji na CPU i GPU. Dla folderów wyświetla wszystkie pliki w sortowalnej tabeli ze statusem transkrypcji.
 
 | Parametr | Opis |
@@ -275,42 +293,54 @@ Analizuje pliki przed transkrypcją. Zwraca czas trwania, rozmiar, kodek i szaco
 | `path` | Ścieżka do pojedynczego pliku lub folderu (wymagana) |
 | `sort_by` | Dla folderów: `duration` (domyślnie), `name` lub `size` |
 
----
+</details>
 
-### `check_config`
+<details markdown="1">
+<summary><b><code>check_config</code></b></summary>
+
 Weryfikuje, czy whisper-cli.exe, plik modelu i FFmpeg są dostępne. Uruchom to najpierw, jeśli coś nie działa.
 
----
+</details>
 
-### `list_models`
+<details markdown="1">
+<summary><b><code>list_models</code></b></summary>
+
 Wyświetla wszystkie zainstalowane pliki modeli Whisper w katalogu modeli. Pokazuje nazwę pliku, rozmiar, czy jest aktywny, status kwantyzacji i zalecane przypadki użycia. Bez połączeń sieciowych — odczytuje tylko lokalny system plików.
 
----
+</details>
 
-### `download_model`
+<details markdown="1">
+<summary><b><code>download_model</code></b></summary>
+
 Pobiera model Whisper bezpośrednio z Hugging Face do katalogu modeli. Pobiera tylko z zaufanych przestrzeni nazw Hugging Face. Po pobraniu aktywuj przez `switch_model`.
 
 | Parametr | Opis |
 |---|---|
 | `model_name` | Nazwa modelu do pobrania, np. `large-v3-turbo`, `large-v3-turbo-q5_0`, `medium.en-q5_0` |
 
----
+</details>
 
-### `switch_model`
+<details markdown="1">
+<summary><b><code>switch_model</code></b></summary>
+
 Przełącza aktywny model Whisper dla bieżącej sesji bez restartu Claude Desktop. Zmiana obowiązuje tylko w sesji — nie jest zachowywana po restarcie. Aby zmiana była trwała, zaktualizuj `WHISPER_MODEL` w konfiguracji.
 
 | Parametr | Opis |
 |---|---|
 | `model_name` | Nazwa pliku modelu (np. `ggml-large-v3-turbo.bin`) lub pełna ścieżka. Musi być plikiem `.bin` w skonfigurowanym katalogu modeli. |
 
----
+</details>
 
-### `check_system`
+<details markdown="1">
+<summary><b><code>check_system</code></b></summary>
+
 Wykrywa sprzęt GPU i potwierdza dostępność akceleracji Vulkan. Raportuje nazwę GPU, VRAM, obecność `ggml-vulkan.dll` i zaleca najlepszy rozmiar modelu dla twojego sprzętu.
 
----
+</details>
 
-### `whisper_server`
+<details markdown="1">
+<summary><b><code>whisper_server</code></b></summary>
+
 Uruchamia, zatrzymuje lub sprawdza **trwały serwer modelu** (`whisper-server` z whisper.cpp). Gdy jest uruchomiony, aktywny model pozostaje rezydentny w VRAM, a każde wywołanie `transcribe_audio` / `transcribe_batch` jest obsługiwane przez localhost **bez przeładowywania modelu dla każdego pliku** — duże przyspieszenie przy transkrypcji wielu krótkich plików, gdzie jednorazowy koszt załadowania modelu w przeciwnym razie dominuje.
 
 | Parametr | Opis |
@@ -322,6 +352,8 @@ Uruchamia, zatrzymuje lub sprawdza **trwały serwer modelu** (`whisper-server` z
 - Powiązany tylko z `127.0.0.1` — nigdy nie udostępniany w sieci.
 - Gdy serwer działa, operacje wymagające jednorazowego CLI — zadania w tle, `start_batch`, `generate_subtitles`, wyjście `lrc`/`csv` oraz zaawansowane opcje per wywołanie, których nie obsługuje API HTTP (`beam_size`, `best_of`, `word_timestamps`, `diarize`, `tinydiarize`, `vad_model`, `offset_t`, `duration`) — są **odrzucane** z komunikatem "najpierw zatrzymaj serwer" zamiast być po cichu ignorowane, więc żaden drugi silnik nigdy nie rywalizuje o GPU.
 - Wymaga `whisper-server.exe` (dostarczany razem z `whisper-cli.exe`). W razie potrzeby skonfiguruj przez `WHISPER_SERVER_PATH` / `WHISPER_SERVER_PORT`.
+
+</details>
 
 ---
 
@@ -390,6 +422,9 @@ To narzędzie zostało stworzone, aby zminimalizować interakcje z API Claude. C
 
 ## Opcjonalne zmienne środowiskowe
 
+<details markdown="1">
+<summary><b><code>WHISPER_*</code> · <code>FFMPEG_PATH</code></b> (10)</summary>
+
 | Zmienna | Opis |
 |---|---|
 | `WHISPER_CLI_PATH` | Ścieżka do whisper-cli.exe (wymagana) |
@@ -402,6 +437,8 @@ To narzędzie zostało stworzone, aby zminimalizować interakcje z API Claude. C
 | `WHISPER_SERVER_PORT` | Port localhost dla trwałego serwera modelu (domyślnie 8571). Zawsze powiązany z `127.0.0.1`. |
 | `WHISPER_PRIVACY_MODE` | Gdy `true`, odpowiedzi narzędzi zwracają tylko metadane — żaden tekst transkrypcji nie jest przesyłany do Claude. Dla treści regulowanych lub poufnych. Może być zastąpione per wywołanie przez parametr `privacy_mode`. Zobacz [PRIVACY.md](PRIVACY.md). |
 | `WHISPER_CONSENT_ACKNOWLEDGED` | Gdy `true`, pomija jednorazowe ujawnienie zgody dla sesji przed zwróceniem tekstu transkrypcji. Ustaw po zapoznaniu się z granicami prywatności, gdy przypomnienie nie jest już potrzebne. Nie ma efektu gdy tryb prywatności jest aktywny. |
+
+</details>
 
 ---
 

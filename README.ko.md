@@ -4,6 +4,10 @@
 
 [![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
 
+[웹사이트](https://shashin.studio/ko/whisper-mcp/) · [사용 가능한 도구](#사용-가능한-도구)
+
+[English](README.md) · [Español](README.es.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · **한국어** · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Română](README.ro.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md)
+
 Windows 전용 네이티브 MCP(Model Context Protocol) 서버입니다. [whisper.cpp](https://github.com/ggml-org/whisper.cpp)를 사용하여 Claude Desktop에서 음성 및 동영상 파일을 로컬로 전사합니다. GPU 가속, 다국어 지원, 배치 처리를 지원합니다. 모든 전사 처리는 로컬에서 실행 — 음성, 동영상 파일이나 파일 경로가 외부로 전송되는 일은 없습니다.
 
 > **왜 이 패키지가 존재하는가?**
@@ -161,7 +165,9 @@ GPU가 감지되고 Vulkan 가속이 활성화되었는지 확인합니다.
 
 ## 사용 가능한 도구
 
-### `transcribe_audio`
+<details markdown="1">
+<summary><b><code>transcribe_audio</code></b></summary>
+
 단일 파일을 전사합니다. 긴 파일에는 블로킹(기본값) 또는 백그라운드 모드를 지원합니다.
 
 | 파라미터 | 설명 |
@@ -188,9 +194,11 @@ GPU가 감지되고 Vulkan 가속이 활성화되었는지 확인합니다.
 | `offset_t` | 시작 오프셋(밀리초). |
 | `duration` | 오프셋부터 처리할 시간(밀리초). |
 
----
+</details>
 
-### `check_progress`
+<details markdown="1">
+<summary><b><code>check_progress</code></b></summary>
+
 `transcribe_audio`(background=true)로 시작한 백그라운드 전사 작업을 모니터링합니다.
 
 경과 시간, 마지막으로 처리된 타임스탬프, 완료 시 전체 전사본을 반환합니다.
@@ -200,9 +208,11 @@ GPU가 감지되고 Vulkan 가속이 활성화되었는지 확인합니다.
 | `job_id` | `transcribe_audio`가 반환한 작업 ID |
 | `privacy_mode` | 이 호출에 대해 개인 정보 모드를 재정의합니다. |
 
----
+</details>
 
-### `start_batch`
+<details markdown="1">
+<summary><b><code>start_batch</code></b></summary>
+
 폴더 내 미전사 파일을 모두 자동으로 순차 배치 전사합니다. 시간순(짧은 것부터)으로 정렬하고 백그라운드 작업으로 하나씩 처리하며 각 출력을 검증합니다.
 
 | 파라미터 | 설명 |
@@ -213,18 +223,22 @@ GPU가 감지되고 Vulkan 가속이 활성화되었는지 확인합니다.
 | `privacy_mode` | 이 배치에 대해 개인 정보 모드를 재정의합니다. |
 | `threads` | CPU 스레드 수 재정의 |
 
----
+</details>
 
-### `check_batch_progress`
+<details markdown="1">
+<summary><b><code>check_batch_progress</code></b></summary>
+
 실행 중인 배치를 모니터링합니다. 현재 파일이 완료되면 자동으로 다음 파일로 진행합니다. 전체 진행 상황, 타임스탬프가 있는 현재 파일, ETA, 실패한 파일을 반환합니다.
 
 | 파라미터 | 설명 |
 |---|---|
 | `batch_id` | `start_batch`가 반환한 배치 ID |
 
----
+</details>
 
-### `transcribe_batch` (대화형)
+<details markdown="1">
+<summary><b><code>transcribe_batch</code></b> (대화형)</summary>
+
 미리보기와 확인을 하면서 파일을 하나씩 처리합니다. 진행하면서 검토하고 싶을 때 유용합니다.
 
 | 파라미터 | 설명 |
@@ -234,9 +248,11 @@ GPU가 감지되고 Vulkan 가속이 활성화되었는지 확인합니다.
 | `language` | 언어 코드. 기본값: `en` |
 | `recursive` | 하위 폴더 포함 |
 
----
+</details>
 
-### `generate_subtitles`
+<details markdown="1">
+<summary><b><code>generate_subtitles</code></b></summary>
+
 자막 파일을 생성합니다. 자동 언어 감지 및 영어 번역 출력을 지원합니다.
 
 | 파라미터 | 설명 |
@@ -254,9 +270,11 @@ GPU가 감지되고 Vulkan 가속이 활성화되었는지 확인합니다.
 
 > Whisper의 내장 번역은 **영어로만** 번역합니다. 다른 대상 언어로의 번역은 자막 파일 내용을 별도로 처리하세요.
 
----
+</details>
 
-### `analyze_media`
+<details markdown="1">
+<summary><b><code>analyze_media</code></b></summary>
+
 전사 전에 파일을 분석합니다. 재생 시간, 크기, 코덱, CPU 및 GPU 예상 전사 시간을 반환합니다. 폴더의 경우 전사 상태가 포함된 정렬 가능한 파일 목록을 표시합니다.
 
 | 파라미터 | 설명 |
@@ -264,42 +282,54 @@ GPU가 감지되고 Vulkan 가속이 활성화되었는지 확인합니다.
 | `path` | 단일 파일 또는 폴더 경로 (필수) |
 | `sort_by` | 폴더의 경우: `duration`(기본값), `name`, `size` |
 
----
+</details>
 
-### `check_config`
+<details markdown="1">
+<summary><b><code>check_config</code></b></summary>
+
 whisper-cli.exe, 모델 파일, FFmpeg가 모두 접근 가능한지 확인합니다. 문제가 생기면 먼저 이것을 실행하세요.
 
----
+</details>
 
-### `list_models`
+<details markdown="1">
+<summary><b><code>list_models</code></b></summary>
+
 모델 디렉터리에 설치된 Whisper 모델 파일을 나열합니다. 파일명, 크기, 현재 활성 여부, 양자화 상태, 권장 용도를 표시합니다. 네트워크 요청 없음 — 로컬 파일시스템만 읽습니다.
 
----
+</details>
 
-### `download_model`
+<details markdown="1">
+<summary><b><code>download_model</code></b></summary>
+
 Hugging Face에서 모델 파일을 모델 디렉터리로 직접 다운로드합니다. 신뢰할 수 있는 Hugging Face 네임스페이스에서만 다운로드합니다. 다운로드 후 `switch_model`을 사용하여 활성화하세요.
 
 | 파라미터 | 설명 |
 |---|---|
 | `model_name` | 다운로드할 모델 이름, 예: `large-v3-turbo`, `large-v3-turbo-q5_0`, `medium.en-q5_0` |
 
----
+</details>
 
-### `switch_model`
+<details markdown="1">
+<summary><b><code>switch_model</code></b></summary>
+
 Claude Desktop을 재시작하지 않고 현재 세션의 활성 Whisper 모델을 전환합니다. 변경은 세션 범위 — 재시작 후에는 유지되지 않습니다. 영구적으로 변경하려면 설정의 `WHISPER_MODEL`을 업데이트하세요.
 
 | 파라미터 | 설명 |
 |---|---|
 | `model_name` | 모델 파일명(예: `ggml-large-v3-turbo.bin`) 또는 전체 경로. 설정된 모델 디렉터리 내의 `.bin` 파일이어야 합니다. |
 
----
+</details>
 
-### `check_system`
+<details markdown="1">
+<summary><b><code>check_system</code></b></summary>
+
 GPU 하드웨어를 감지하고 Vulkan 가속 사용 가능 여부를 확인합니다. GPU 이름, VRAM, `ggml-vulkan.dll` 존재 여부를 보고하고 하드웨어에 맞는 최선의 모델 크기를 권장합니다.
 
----
+</details>
 
-### `whisper_server`
+<details markdown="1">
+<summary><b><code>whisper_server</code></b></summary>
+
 **영구 모델 서버**(whisper.cpp의 `whisper-server`)를 시작, 중지 또는 확인합니다. 실행 중에는 활성 모델이 VRAM에 상주하며 모든 `transcribe_audio` / `transcribe_batch` 호출이 localhost를 통해 처리됩니다 — **파일별 모델 재로드 없이** — 일회성 모델 로드 비용이 지배적인 짧은 파일을 많이 전사할 때 큰 속도 향상을 제공합니다.
 
 | 파라미터 | 설명 |
@@ -311,6 +341,8 @@ GPU 하드웨어를 감지하고 Vulkan 가속 사용 가능 여부를 확인합
 - `127.0.0.1`에만 바인딩됩니다 — 네트워크에 노출되지 않습니다.
 - 서버가 실행 중인 동안, 일회성 CLI가 필요한 작업 — 백그라운드 작업, `start_batch`, `generate_subtitles`, `lrc`/`csv` 출력, 그리고 HTTP API가 준수하지 않는 고급 호출별 옵션(`beam_size`, `best_of`, `word_timestamps`, `diarize`, `tinydiarize`, `vad_model`, `offset_t`, `duration`) — 은 조용히 무시되는 대신 "먼저 서버를 중지하세요" 메시지와 함께 **거부**되므로, 두 번째 엔진이 GPU를 두고 경합하는 일이 절대 없습니다.
 - `whisper-server.exe`가 필요합니다(`whisper-cli.exe`와 함께 제공됨). 필요한 경우 `WHISPER_SERVER_PATH` / `WHISPER_SERVER_PORT`로 설정하세요.
+
+</details>
 
 ---
 
@@ -379,6 +411,9 @@ whisper-windows-mcp에는 민감하고 규제 대상인 콘텐츠를 위한 내�
 
 ## 선택적 환경 변수
 
+<details markdown="1">
+<summary><b><code>WHISPER_*</code> · <code>FFMPEG_PATH</code></b> (10)</summary>
+
 | 변수 | 설명 |
 |---|---|
 | `WHISPER_CLI_PATH` | whisper-cli.exe 경로 (필수) |
@@ -391,6 +426,8 @@ whisper-windows-mcp에는 민감하고 규제 대상인 콘텐츠를 위한 내�
 | `WHISPER_SERVER_PORT` | 영구 모델 서버의 localhost 포트 (기본값 8571). 항상 `127.0.0.1`에 바인딩됩니다. |
 | `WHISPER_PRIVACY_MODE` | `true`로 설정하면 모든 도구 응답에서 전사 텍스트 없이 메타데이터만 반환됩니다. 규제 대상 또는 기밀 콘텐츠에 사용합니다. 호출별 `privacy_mode` 파라미터로 재정의 가능합니다. [PRIVACY.md](PRIVACY.md) 참고. |
 | `WHISPER_CONSENT_ACKNOWLEDGED` | `true`로 설정하면 전사 텍스트 반환 전 표시되는 일회성 세션 동의 공개를 건너뜁니다. 개인 정보 경계를 이해하고 더 이상 알림이 필요하지 않을 때 설정하세요. 개인 정보 모드가 활성화된 경우 효과 없음. |
+
+</details>
 
 ---
 
