@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.eviscerations/whisper-windows-mcp",
+  "title": "Whisper for Windows",
+  "description": "Windows-native MCP server for local audio transcription, GPU accelerated via Vulkan",
+  "repository": {
+    "url": "https://github.com/eviscerations/whisper-windows-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://shashin.studio/whisper-mcp/",
+  "version": "2.5.2"
+}

@@ -1,0 +1,48 @@
+name: List in the MCP Registry
+
+# Lists this server at registry.modelcontextprotocol.io, from server.json.
+# Runs by itself when a version is released. The "Run workflow" button
+# lists the version written in server.json.
+# No password or key is needed: GitHub proves which repo this is.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # GitHub's proof of which repo this is
+  contents: read
+
+jobs:
+  list:
+    name: list in the MCP Registry
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+    env:
+      PUBLISHER: v1.8.28
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download the registry's publisher and check its signature
+        run: |
+          set -euo pipefail
+          file=mcp-publisher_linux_amd64.tar.gz
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER"
+          curl -fsSL -o "$file" "$url/$file"
+          curl -fsSL -o "$file.sigstore.json" "$url/$file.sigstore.json"
+          cosign verify-blob \
+            --bundle "$file.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$PUBLISHER" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$file"
+          tar xzf "$file" mcp-publisher
+      - name: Use the version from the release
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          jq --arg v "${TAG#v}" '.version = $v' server.json > server.new
+          mv server.new server.json
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
