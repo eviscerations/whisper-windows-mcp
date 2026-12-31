@@ -309,7 +309,7 @@ whisper-windows-mcp는 이중 라이선스를 적용합니다.
 
 ## 배포
 
-[npm](https://www.npmjs.com/package/whisper-windows-mcp), [mcpservers.org](https://mcpservers.org), [Glama](https://glama.ai), [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)에서 사용 가능(PR 제출됨).
+[npm](https://www.npmjs.com/package/whisper-windows-mcp), [mcpservers.org](https://mcpservers.org), [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)에서 사용 가능(PR 제출됨).
 
 ---
 

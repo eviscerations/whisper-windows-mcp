@@ -309,7 +309,7 @@ whisper-windows-mcpはデュアルライセンスを採用しています。
 
 ## 配信
 
-[npm](https://www.npmjs.com/package/whisper-windows-mcp)、[mcpservers.org](https://mcpservers.org)、[Glama](https://glama.ai)、および[awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)（PRサブミット済み）で公開中。
+[npm](https://www.npmjs.com/package/whisper-windows-mcp)、[mcpservers.org](https://mcpservers.org)、および[awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)（PRサブミット済み）で公開中。
 
 ---
 
