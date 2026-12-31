@@ -2,8 +2,6 @@
 
 [![CI](https://github.com/eviscerations/whisper-windows-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/eviscerations/whisper-windows-mcp/actions/workflows/ci.yml)
 
-[![whisper-windows-mcp MCP server](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp/badges/card.svg)](https://glama.ai/mcp/servers/eviscerations/whisper-windows-mcp)
-
 [Site web](https://shashin.studio/whisper-mcp/) · [Instrumente disponibile](#instrumente-disponibile)
 
 [English](README.md) · [Español](README.es.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · **Română** · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md)

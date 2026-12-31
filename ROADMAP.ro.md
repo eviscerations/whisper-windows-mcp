@@ -309,7 +309,7 @@ whisper-windows-mcp folosește licențiere duală.
 
 ## Distribuție
 
-Disponibil pe [npm](https://www.npmjs.com/package/whisper-windows-mcp), [mcpservers.org](https://mcpservers.org), [Glama](https://glama.ai) și [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) (PR trimis).
+Disponibil pe [npm](https://www.npmjs.com/package/whisper-windows-mcp), [mcpservers.org](https://mcpservers.org) și [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) (PR trimis).
 
 ---
 

@@ -309,7 +309,7 @@ whisper-windows-mcp tiene licencia dual.
 
 ## Distribución
 
-Disponible en [npm](https://www.npmjs.com/package/whisper-windows-mcp), [mcpservers.org](https://mcpservers.org), [Glama](https://glama.ai) y [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) (PR enviado).
+Disponible en [npm](https://www.npmjs.com/package/whisper-windows-mcp), [mcpservers.org](https://mcpservers.org) y [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) (PR enviado).
 
 ---
 

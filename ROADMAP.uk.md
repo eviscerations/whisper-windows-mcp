@@ -309,7 +309,7 @@ whisper-windows-mcp використовує подвійну ліцензію.
 
 ## Поширення
 
-Доступно на [npm](https://www.npmjs.com/package/whisper-windows-mcp), [mcpservers.org](https://mcpservers.org), [Glama](https://glama.ai) і [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) (PR подано).
+Доступно на [npm](https://www.npmjs.com/package/whisper-windows-mcp), [mcpservers.org](https://mcpservers.org) і [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) (PR подано).
 
 ---
 
