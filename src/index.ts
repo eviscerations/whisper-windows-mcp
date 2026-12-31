@@ -1470,15 +1470,20 @@ function getFiles(dir: string, recursive: boolean): string[] {
 // ---------------------------------------------------------------------------
 // MCP Server
 // ---------------------------------------------------------------------------
+const VERSION: string = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const server = new Server(
-  { name: "whisper-windows-mcp", version: "2.5.0" },
+  { name: "whisper-windows-mcp", version: VERSION },
   { capabilities: { tools: {} } }
 );
 
+// annotations tell the AI app what each tool can do, so it can ask before the ones that change something.
+// destructiveHint is true where a finished transcript replaces an older one with the same name.
+// openWorldHint is true only for download_model, the one tool that goes out to the internet.
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
     {
       name: "transcribe_audio",
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       description:
         "Transcribe a single audio or video file using whisper.cpp on Windows. " +
         "Natively supports mp3 and wav. Automatically converts mp4, mkv, avi, mov, " +
@@ -1528,6 +1533,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "check_progress",
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
       description:
         "Check the status of a background transcription job started with transcribe_audio (background=true). " +
         "Returns current progress, elapsed time, last processed timestamp, and the transcript when complete. " +
@@ -1545,6 +1551,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "transcribe_batch",
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       description:
         "Transcribe multiple audio/video files in a folder interactively, one file at a time. " +
         "Shows a preview of each transcript and waits for confirmation before continuing. " +
@@ -1575,6 +1582,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "generate_subtitles",
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       description:
         "Generate subtitle files for an audio or video file using whisper.cpp. " +
         "Set language='auto' to detect the spoken language automatically. " +
@@ -1618,11 +1626,13 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "check_config",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       description: "Verify whisper-cli.exe, model, and FFmpeg are all available. Run this first if anything fails.",
       inputSchema: { type: "object", properties: {} },
     },
     {
       name: "start_batch",
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       description:
         "Start an automated sequential batch transcription of all untranscribed files in a folder. " +
         "Scans for files without a matching .txt, sorts by duration (shortest first), " +
@@ -1650,6 +1660,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "check_batch_progress",
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
       description:
         "Check the status of a batch started with start_batch. " +
         "Automatically advances to the next file when the current one finishes. " +
@@ -1665,6 +1676,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "analyze_media",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       description:
         "Analyze one or more media files using FFprobe before transcribing. " +
         "For a single file: returns duration, size, codec, and estimated transcription time on CPU and GPU. " +
@@ -1686,6 +1698,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "check_system",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       description:
         "Detect GPU hardware and verify Vulkan acceleration is available. " +
         "Reports GPU name, VRAM, whether the Vulkan binary is installed, " +
@@ -1694,6 +1707,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "list_models",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       description:
         "List all Whisper model files installed in your models directory. " +
         "Shows filename, size, whether it is currently active, quantization status, " +
@@ -1702,6 +1716,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "download_model",
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       description:
         "Download a Whisper model from Hugging Face directly into your models directory. " +
         "Accepts a model name (e.g. large-v3-turbo, medium.en-q5_0) and handles the download automatically. " +
@@ -1717,6 +1732,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "switch_model",
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       description:
         "Switch the active Whisper model for the current session without restarting Claude Desktop. " +
         "Accepts a model filename (e.g. ggml-large-v3-turbo.bin) or full path. " +
@@ -1732,6 +1748,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "whisper_server",
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       description:
         "Start, stop, or check the persistent whisper model server. When running, the active model stays " +
         "resident in VRAM and every transcribe_audio / transcribe_batch call is served over localhost without " +
@@ -2839,7 +2856,7 @@ async function main() {
   process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error(`whisper-windows-mcp v2.5.0 running | threads: ${WHISPER_THREADS}/${SYSTEM_THREADS} | privacy: ${WHISPER_PRIVACY_MODE ? "on" : "off"}`);
+  console.error(`whisper-windows-mcp v${VERSION} running | threads: ${WHISPER_THREADS}/${SYSTEM_THREADS} | privacy: ${WHISPER_PRIVACY_MODE ? "on" : "off"}`);
 }
 
 main().catch((err) => {
